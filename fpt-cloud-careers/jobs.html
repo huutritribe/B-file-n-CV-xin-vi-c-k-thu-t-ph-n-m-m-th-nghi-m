@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vị trí tuyển dụng - FPT Cloud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="images/fpt-cloud-logo.png" alt="FPT Cloud Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="jobs.html" class="active">Vị trí tuyển dụng</a></li>
+                    <li><a href="apply.html" class="btn-apply">Ứng tuyển ngay</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Cơ hội nghề nghiệp</h1>
+            <p>Trở thành một phần của đội ngũ FPT Cloud</p>
+        </div>
+    </section>
+
+    <section class="jobs-listing">
+        <div class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="department">Bộ phận:</label>
+                    <select id="department">
+                        <option value="all">Tất cả</option>
+                        <option value="frontend">Frontend</option>
+                        <option value="backend">Backend</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="location">Địa điểm:</label>
+                    <select id="location">
+                        <option value="all">Tất cả</option>
+                        <option value="hcm">TP. Hồ Chí Minh</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="jobs-container">
+                <div class="job-detail" data-department="frontend" data-location="hcm">
+                    <div class="job-header">
+                        <h2>Senior Frontend Developer</h2>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-location"><i class="fas fa-map-marker-alt"></i> TP. Hồ Chí Minh</p>
+                    <div class="job-description">
+                        <h3>Mô tả công việc:</h3>
+                        <ul>
+                            <li>Phát triển các ứng dụng web với ReactJS/VueJS</li>
+                            <li>Tối ưu hiệu năng và trải nghiệm người dùng</li>
+                            <li>Làm việc với team thiết kế để chuyển đổi UI/UX thành code</li>
+                            <li>Viết unit test và thực hiện code review</li>
+                        </ul>
+                        <h3>Yêu cầu:</h3>
+                        <ul>
+                            <li>Từ 3 năm kinh nghiệm phát triển Frontend</li>
+                            <li>Thành thạo JavaScript/TypeScript, ReactJS/VueJS</li>
+                            <li>Hiểu biết về RESTful APIs và GraphQL</li>
+                            <li>Kinh nghiệm với Redux, Webpack, Git</li>
+                        </ul>
+                    </div>
+                    <a href="apply.html?position=Senior+Frontend+Developer" class="btn-primary">Ứng tuyển ngay</a>
+                </div>
+
+                <div class="job-detail" data-department="backend" data-location="hcm">
+                    <div class="job-header">
+                        <h2>Backend Developer (Node.js/Java)</h2>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-location"><i class="fas fa-map-marker-alt"></i> TP. Hồ Chí Minh</p>
+                    <div class="job-description">
+                        <h3>Mô tả công việc:</h3>
+                        <ul>
+                            <li>Phát triển các dịch vụ backend với Node.js/Java</li>
+                            <li>Thiết kế và triển khai cơ sở dữ liệu</li>
+                            <li>Xây dựng API hiệu suất cao và bảo mật</li>
+                            <li>Tối ưu hóa hiệu năng ứng dụng</li>
+                        </ul>
+                        <h3>Yêu cầu:</h3>
+                        <ul>
+                            <li>Từ 3 năm kinh nghiệm phát triển Backend</li>
+                            <li>Thành thạo Node.js/Java Spring Boot</li>
+                            <li>Kinh nghiệm với cơ sở dữ liệu SQL/NoSQL</li>
+                            <li>Hiểu biết về kiến trúc microservices</li>
+                        </ul>
+                    </div>
+                    <a href="apply.html?position=Backend+Developer" class="btn-primary">Ứng tuyển ngay</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Không tìm thấy vị trí phù hợp?</h2>
+            <p>Gửi CV của bạn đến chúng tôi và chúng tôi sẽ liên hệ khi có vị trí phù hợp.</p>
+            <a href="apply.html" class="btn-primary">Gửi CV ngay</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FPT Cloud</h3>
+                    <p>Đơn vị thành viên của Tập đoàn FPT</p>
+                    <p>Địa chỉ: Tòa nhà FPT, Quận 9, TP. Hồ Chí Minh</p>
+                    <p>Email: tuyendung@fptcloud.com</p>
+                    <p>Điện thoại: (028) 7300 5588</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="jobs.html">Việc làm</a></li>
+                        <li><a href="apply.html">Nộp đơn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Theo dõi chúng tôi</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FPT Cloud. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Tổng Hợp Công Nghệ Lập Trình</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color:rgb(156, 55, 11);
+            --secondary-color: #8f94fb;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 10px 25px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white url('data:image/svg+xml;utf8,<svg fill="%236c757d" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>') no-repeat 15px center;
+            background-size: 18px;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tech-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .tech-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .tech-info {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tech-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .tech-category {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            display: inline-block;
+            padding: 3px 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+
+        .tech-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tech-description {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .tech-stats {
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .stat-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stat-progress {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tech-tag {
+            background: #f0f0f0;
+            color: #555;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .tech-tag:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tech-footer {
+            padding: 15px 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tech-links a {
+            color: var(--primary-color);
+            margin-left: 15px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .tech-links a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .tech-rating {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .tech-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tech-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .tabs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tech-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .tech-icon {
+                margin: 0 0 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark-color);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BẢNG TỔNG HỢP CÔNG NGHỆ LẬP TRÌNH</h1>
+            <p class="subtitle">Cập nhật mới nhất năm 2023</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="frontend">Frontend (80)</button>
+            <button class="tab-btn" data-tab="backend">Backend (20)</button>
+            <button class="tab-btn" data-tab="database">Cơ sở dữ liệu</button>
+            <button class="tab-btn" data-tab="php">PHP & MySQL</button>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Tìm kiếm công nghệ...">
+        </div>
+
+        <!-- Frontend Technologies -->
+        <div id="frontend" class="tab-content active">
+            <div class="tech-grid" id="frontendGrid">
+                <!-- Frontend technologies will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Backend Technologies -->
+        <div id="backend" class="tab-content">
+            <div class="tech-grid" id="backendGrid">
+                <!-- Backend technologies will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Database Technologies -->
+        <div id="database" class="tab-content">
+            <div class="tech-grid" id="databaseGrid">
+                <!-- Database technologies will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- PHP & MySQL -->
+        <div id="php" class="tab-content">
+            <div class="tech-grid" id="phpGrid">
+                <!-- PHP & MySQL content will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Technology Data
+        const technologies = {
+            // Frontend Technologies (80)
+            frontend: [
+                // Frameworks
+                {
+                    id: 'react',
+                    name: 'React',
+                    category: 'Framework',
+                    icon: 'fab fa-react',
+                    color: '#61DAFB',
+                    description: 'Thư viện JavaScript để xây dựng giao diện người dùng, phát triển bởi Facebook.',
+                    popularity: 95,
+                    learningCurve: 75,
+                    demand: 98,
+                    tags: ['Components', 'Virtual DOM', 'Hooks', 'JSX'],
+                    links: {
+                        website: 'https://reactjs.org/',
+                        docs: 'https://reactjs.org/docs/getting-started.html',
+                        github: 'https://github.com/facebook/react'
+                    },
+                    release: '2013',
+                    latestVersion: '18.2.0',
+                    githubStars: '209k'
+                },
+                {
+                    id: 'vue',
+                    name: 'Vue.js',
+                    category: 'Framework',
+                    icon: 'fab fa-vuejs',
+                    color: '#42b883',
+                    description: 'Framework JavaScript tiến bộ để xây dựng giao diện người dùng.',
+                    popularity: 90,
+                    learningCurve: 70,
+                    demand: 92,
+                    tags: ['Progressive', 'Reactive', 'Composition API'],
+                    links: {
+                        website: 'https://vuejs.org/',
+                        docs: 'https://vuejs.org/guide/introduction.html',
+                        github: 'https://github.com/vuejs/core'
+                    },
+                    release: '2014',
+                    latestVersion: '3.3.0',
+                    githubStars: '204k'
+                },
+                // Add more frontend technologies...
+                {
+                    id: 'angular',
+                    name: 'Angular',
+                    category: 'Framework',
+                    icon: 'fab fa-angular',
+                    color: '#DD0031',
+                    description: 'Nền tảng phát triển ứng dụng web di động và máy tính để bàn.',
+                    popularity: 85,
+                    learningCurve: 80,
+                    demand: 88,
+                    tags: ['TypeScript', 'MVC', 'Dependency Injection'],
+                    links: {
+                        website: 'https://angular.io/',
+                        docs: 'https://angular.io/docs',
+                        github: 'https://github.com/angular/angular'
+                    },
+                    release: '2016',
+                    latestVersion: '16.1.0',
+                    githubStars: '88.5k'
+                },
+                {
+                    id: 'svelte',
+                    name: 'Svelte',
+                    category: 'Framework',
+                    icon: 'fas fa-code',
+                    color: '#FF3E00',
+                    description: 'Framework JavaScript biên dịch thành mã JavaScript tối ưu, không cần virtual DOM.',
+                    popularity: 82,
+                    learningCurve: 65,
+                    demand: 78,
+                    tags: ['Compiler', 'Reactive', 'No Virtual DOM'],
+                    links: {
+                        website: 'https://svelte.dev/',
+                        docs: 'https://svelte.dev/docs',
+                        github: 'https://github.com/sveltejs/svelte'
+                    },
+                    release: '2016',
+                    latestVersion: '4.0.0',
+                    githubStars: '67.5k'
+                },
+                {
+                    id: 'nextjs',
+                    name: 'Next.js',
+                    category: 'Framework',
+                    icon: 'fas fa-arrow-right',
+                    color: '#000000',
+                    description: 'Framework React cho phép render phía server và tạo ứng dụng web tĩnh.',
+                    popularity: 92,
+                    learningCurve: 78,
+                    demand: 95,
+                    tags: ['SSR', 'SSG', 'React', 'Full Stack'],
+                    links: {
+                        website: 'https://nextjs.org/',
+                        docs: 'https://nextjs.org/docs',
+                        github: 'https://github.com/vercel/next.js'
+                    },
+                    release: '2016',
+                    latestVersion: '13.4.0',
+                    githubStars: '106k'
+                },
+                {
+                    id: 'nuxtjs',
+                    name: 'Nuxt.js',
+                    category: 'Framework',
+                    icon: 'fas fa-project-diagram',
+                    color: '#00DC82',
+                    description: 'Framework Vue.js để xây dựng ứng dụng web mạnh mẽ và linh hoạt.',
+                    popularity: 85,
+                    learningCurve: 75,
+                    demand: 82,
+                    tags: ['Vue', 'SSR', 'Static Sites'],
+                    links: {
+                        website: 'https://nuxtjs.org/',
+                        docs: 'https://nuxtjs.org/docs',
+                        github: 'https://github.com/nuxt/nuxt.js'
+                    },
+                    release: '2016',
+                    latestVersion: '3.5.0',
+                    githubStars: '45k'
+                },
+                {
+                    id: 'gatsby',
+                    name: 'Gatsby',
+                    category: 'Framework',
+                    icon: 'fas fa-bolt',
+                    color: '#663399',
+                    description: 'Framework React để xây dựng các trang web và ứng dụng web cực nhanh.',
+                    popularity: 80,
+                    learningCurve: 72,
+                    demand: 78,
+                    tags: ['Static Site', 'React', 'GraphQL'],
+                    links: {
+                        website: 'https://www.gatsbyjs.com/',
+                        docs: 'https://www.gatsbyjs.com/docs/',
+                        github: 'https://github.com/gatsbyjs/gatsby'
+                    },
+                    release: '2015',
+                    latestVersion: '5.8.0',
+                    githubStars: '54.3k'
+                },
+                {
+                    id: 'astro',
+                    name: 'Astro',
+                    category: 'Framework',
+                    icon: 'fas fa-rocket',
+                    color: '#FF5D01',
+                    description: 'Framework web hiện đại để xây dựng các trang web nhanh hơn với ít JavaScript hơn.',
+                    popularity: 78,
+                    learningCurve: 68,
+                    demand: 75,
+                    tags: ['MPA', 'Islands', 'SSG'],
+                    links: {
+                        website: 'https://astro.build/',
+                        docs: 'https://docs.astro.build/',
+                        github: 'https://github.com/withastro/astro'
+                    },
+                    release: '2021',
+                    latestVersion: '2.5.0',
+                    githubStars: '31.5k'
+                },
+                {
+                    id: 'remix',
+                    name: 'Remix',
+                    category: 'Framework',
+                    icon: 'fas fa-code-branch',
+                    color: '#00A4C1',
+                    description: 'Framework web full stack cho xây dựng ứng dụng web hiện đại với React.',
+                    popularity: 82,
+                    learningCurve: 75,
+                    demand: 80,
+                    tags: ['React', 'Full Stack', 'Nested Routes'],
+                    links: {
+                        website: 'https://remix.run/',
+                        docs: 'https://remix.run/docs',
+                        github: 'https://github.com/remix-run/remix'
+                    },
+                    release: '2021',
+                    latestVersion: '1.15.0',
+                    githubStars: '23.1k'
+                },
+                {
+                    id: 'sveltekit',
+                    name: 'SvelteKit',
+                    category: 'Framework',
+                    icon: 'fas fa-box',
+                    color: '#FF3E00',
+                    description: 'Framework ứng dụng web cho Svelte, cung cấp routing, SSR và nhiều hơn nữa.',
+                    popularity: 80,
+                    learningCurve: 70,
+                    demand: 75,
+                    tags: ['Svelte', 'SSR', 'File-based Routing'],
+                    links: {
+                        website: 'https://kit.svelte.dev/',
+                        docs: 'https://kit.svelte.dev/docs',
+                        github: 'https://github.com/sveltejs/kit'
+                    },
+                    release: '2020',
+                    latestVersion: '1.15.0',
+                    githubStars: '14.2k'
+                },
+                {
+                    id: 'solidjs',
+                    name: 'SolidJS',
+                    category: 'Library',
+                    icon: 'fas fa-cube',
+                    color: '#2C4F7C',
+                    description: 'Thư viện JavaScript phản ứng để xây dựng giao diện người dùng với cú pháp giống React nhưng không dùng Virtual DOM.',
+                    popularity: 78,
+                    learningCurve: 72,
+                    demand: 70,
+                    tags: ['Reactive', 'No Virtual DOM', 'JSX'],
+                    links: {
+                        website: 'https://www.solidjs.com/',
+                        docs: 'https://www.solidjs.com/guides/getting-started',
+                        github: 'https://github.com/solidjs/solid'
+                    },
+                    release: '2020',
+                    latestVersion: '1.7.0',
+                    githubStars: '27.8k'
+                },
+                {
+                    id: 'qwik',
+                    name: 'Qwik',
+                    category: 'Framework',
+                    icon: 'fas fa-bolt',
+                    color: '#AC7EF4',
+                    description: 'Framework web hướng thành phần cho các ứng dụng web cực kỳ nhanh, với trọng tâm là hiệu suất tải ban đầu.',
+                    popularity: 75,
+                    learningCurve: 74,
+                    demand: 68,
+                    tags: ['Resumable', 'Progressive Enhancement', 'SSR'],
+                    links: {
+                        website: 'https://qwik.builder.io/',
+                        docs: 'https://qwik.builder.io/docs/overview/',
+                        github: 'https://github.com/BuilderIO/qwik'
+                    },
+                    release: '2021',
+                    latestVersion: '1.2.0',
+                    githubStars: '18.9k'
+                },
+                {
+                    id: 'alpinejs',
+                    name: 'Alpine.js',
+                    category: 'Library',
+                    icon: 'fab fa-js',
+                    color: '#8BC1E1',
+                    description: 'Một khung JavaScript nhỏ gọn cung cấp các ràng buộc và xử lý sự kiện trực tiếp trong HTML của bạn.',
+                    popularity: 85,
+                    learningCurve: 60,
+                    demand: 82,
+                    tags: ['Lightweight', 'No Build Step', 'Declarative'],
+                    links: {
+                        website: 'https://alpinejs.dev/',
+                        docs: 'https://alpinejs.dev/start-here',
+                        github: 'https://github.com/alpinejs/alpine'
+                    },
+                    release: '2019',
+                    latestVersion: '3.12.0',
+                    githubStars: '23.5k'
+                },
+                {
+                    id: 'htmx',
+                    name: 'HTMX',
+                    category: 'Library',
+                    icon: 'fas fa-code',
+                    color: '#3D7EED',
+                    description: 'Cho phép bạn truy cập AJAX, CSS Transitions, WebSockets và Server Sent Events trực tiếp trong HTML.',
+                    popularity: 88,
+                    learningCurve: 55,
+                    demand: 80,
+                    tags: ['HTML-first', 'Progressive Enhancement', 'Simple'],
+                    links: {
+                        website: 'https://htmx.org/',
+                        docs: 'https://htmx.org/docs/',
+                        github: 'https://github.com/bigskysoftware/htmx'
+                    },
+                    release: '2020',
+                    latestVersion: '1.9.4',
+                    githubStars: '18.5k'
+                }
+                // Add more frontend technologies as needed...
+            ],
+
+            // Backend Technologies (20)
+            backend: [
+                {
+                    id: 'nodejs',
+                    name: 'Node.js',
+                    category: 'Runtime',
+                    icon: 'fab fa-node-js',
+                    color: '#68A063',
+                    description: 'Môi trường thực thi JavaScript phía server, xây dựng trên Chrome V8 JavaScript engine.',
+                    popularity: 95,
+                    learningCurve: 75,
+                    demand: 97,
+                    tags: ['JavaScript', 'Async I/O', 'Event-driven'],
+                    links: {
+                        website: 'https://nodejs.org/',
+                        docs: 'https://nodejs.org/en/docs/',
+                        github: 'https://github.com/nodejs/node'
+                    },
+                    release: '2009',
+                    latestVersion: '20.3.0',
+                    githubStars: '95.8k'
+                },
+                {
+                    id: 'deno',
+                    name: 'Deno',
+                    category: 'Runtime',
+                    icon: 'fas fa-dragon',
+                    color: '#000000',
+                    description: 'Một runtime JavaScript và TypeScript hiện đại, an toàn với các tính năng tích hợp sẵn.',
+                    popularity: 80,
+                    learningCurve: 70,
+                    demand: 75,
+                    tags: ['TypeScript', 'Secure', 'Modern'],
+                    links: {
+                        website: 'https://deno.land/',
+                        docs: 'https://docs.deno.com/',
+                        github: 'https://github.com/denoland/deno'
+                    },
+                    release: '2020',
+                    latestVersion: '1.34.0',
+                    githubStars: '89.5k'
+                },
+                {
+                    id: 'bun',
+                    name: 'Bun',
+                    category: 'Runtime',
+                    icon: 'fas fa-bolt',
+                    color: '#FBF0DF',
+                    description: 'Một JavaScript runtime, bundler, test runner và package manager cực nhanh, tất cả trong một.',
+                    popularity: 85,
+                    learningCurve: 68,
+                    demand: 78,
+                    tags: ['Fast', 'All-in-One', 'Modern'],
+                    links: {
+                        website: 'https://bun.sh/',
+                        docs: 'https://bun.sh/docs',
+                        github: 'https://github.com/oven-sh/bun'
+                    },
+                    release: '2022',
+                    latestVersion: '0.7.0',
+                    githubStars: '41.2k'
+                },
+                {
+                    id: 'express',
+                    name: 'Express.js',
+                    category: 'Framework',
+                    icon: 'fas fa-server',
+                    color: '#000000',
+                    description: 'Framework web nhanh, không quan tâm và tối giản cho Node.js.',
+                    popularity: 92,
+                    learningCurve: 70,
+                    demand: 95,
+                    tags: ['Minimalist', 'Unopinionated', 'Middleware'],
+                    links: {
+                        website: 'https://expressjs.com/',
+                        docs: 'https://expressjs.com/en/4x/api.html',
+                        github: 'https://github.com/expressjs/express'
+                    },
+                    release: '2010',
+                    latestVersion: '4.18.2',
+                    githubStars: '60.8k'
+                },
+                {
+                    id: 'nestjs',
+                    name: 'NestJS',
+                    category: 'Framework',
+                    icon: 'fas fa-sitemap',
+                    color: '#E0234E',
+                    description: 'Một framework Node.js tiến bộ để xây dựng các ứng dụng phía máy chủ hiệu quả và đáng tin cậy.',
+                    popularity: 88,
+                    learningCurve: 80,
+                    demand: 90,
+                    tags: ['TypeScript', 'Modular', 'Scalable'],
+                    links: {
+                        website: 'https://nestjs.com/',
+                        docs: 'https://docs.nestjs.com/',
+                        github: 'https://github.com/nestjs/nest'
+                    },
+                    release: '2017',
+                    latestVersion: '10.0.0',
+                    githubStars: '56.3k'
+                },
+                {
+                    id: 'fastify',
+                    name: 'Fastify',
+                    category: 'Framework',
+                    icon: 'fas fa-bolt',
+                    color: '#000000',
+                    description: 'Một framework web nhanh và hiệu quả cho Node.js, tập trung vào hiệu suất tối đa.',
+                    popularity: 85,
+                    learningCurve: 75,
+                    demand: 82,
+                    tags: ['Fast', 'Low Overhead', 'Schema-based'],
+                    links: {
+                        website: 'https://www.fastify.io/',
+                        docs: 'https://www.fastify.io/docs/latest/',
+                        github: 'https://github.com/fastify/fastify'
+                    },
+                    release: '2016',
+                    latestVersion: '4.17.0',
+                    githubStars: '27.8k'
+                },
+                {
+                    id: 'hono',
+                    name: 'Hono',
+                    category: 'Framework',
+                    icon: 'fas fa-fire',
+                    color: '#00A4C1',
+                    description: 'Một framework web nhỏ, đơn giản và cực nhanh cho Cloudflare Workers, Service Worker, v.v.',
+                    popularity: 78,
+                    learningCurve: 70,
+                    demand: 75,
+                    tags: ['Edge', 'Fast', 'Minimalist'],
+                    links: {
+                        website: 'https://hono.dev/',
+                        docs: 'https://hono.dev/docs',
+                        github: 'https://github.com/honojs/hono'
+                    },
+                    release: '2021',
+                    latestVersion: '3.3.0',
+                    githubStars: '11.2k'
+                },
+                {
+                    id: 'elysia',
+                    name: 'Elysia',
+                    category: 'Framework',
+                    icon: 'fas fa-feather',
+                    color: '#6B46C1',
+                    description: 'Một framework web Bun/Node.js nhanh và thân thiện với TypeScript, được xây dựng trên nền tảng hiệu suất cao.',
+                    popularity: 75,
+                    learningCurve: 72,
+                    demand: 70,
+                    tags: ['TypeScript', 'Fast', 'Bun'],
+                    links: {
+                        website: 'https://elysiajs.com/',
+                        docs: 'https://elysiajs.com/quick-start.html',
+                        github: 'https://github.com/elysiajs/elysia'
+                    },
+                    release: '2022',
+                    latestVersion: '0.6.0',
+                    githubStars: '5.8k'
+                },
+                {
+                    id: 'adonisjs',
+                    name: 'AdonisJS',
+                    category: 'Framework',
+                    icon: 'fas fa-shield-alt',
+                    color: '#5A45FF',
+                    description: 'Một framework Node.js đầy đủ tính năng với kiến ​​trúc MVC truyền thống, được xây dựng trên nền tảng TypeScript.',
+                    popularity: 80,
+                    learningCurve: 78,
+                    demand: 75,
+                    tags: ['MVC', 'TypeScript', 'Full-stack'],
+                    links: {
+                        website: 'https://adonisjs.com/',
+                        docs: 'https://docs.adonisjs.com/',
+                        github: 'https://github.com/adonisjs/core'
+                    },
+                    release: '2015',
+                    latestVersion: '5.9.0',
+                    githubStars: '13.9k'
+                },
+                {
+                    id: 'sveltekit',
+                    name: 'SvelteKit',
+                    category: 'Framework',
+                    icon: 'fas fa-box',
+                    color: '#FF3E00',
+                    description: 'Một framework để xây dựng các ứng dụng web cực kỳ hiệu quả với Svelte, với khả năng SSR, SSG và nhiều hơn nữa.',
+                    popularity: 82,
+                    learningCurve: 75,
+                    demand: 78,
+                    tags: ['Svelte', 'SSR', 'SSG'],
+                    links: {
+                        website: 'https://kit.svelte.dev/',
+                        docs: 'https://kit.svelte.dev/docs',
+                        github: 'https://github.com/sveltejs/kit'
+                    },
+                    release: '2020',
+                    latestVersion: '1.15.0',
+                    githubStars: '14.2k'
+                },
+                {
+                    id: 'remix',
+                    name: 'Remix',
+                    category: 'Framework',
+                    icon: 'fas fa-code-branch',
+                    color: '#00A4C1',
+                    description: 'Một framework web full-stack cho xây dựng ứng dụng web hiện đại với React, tập trung vào web fundamentals.',
+                    popularity: 85,
+                    learningCurve: 80,
+                    demand: 82,
+                    tags: ['React', 'Full-stack', 'Nested Routes'],
+                    links: {
+                        website: 'https://remix.run/',
+                        docs: 'https://remix.run/docs',
+                        github: 'https://github.com/remix-run/remix'
+                    },
+                    release: '2021',
+                    latestVersion: '1.15.0',
+                    githubStars: '23.1k'
+                },
+                {
+                    id: 'nextjs',
+                    name: 'Next.js (API Routes)',
+                    category: 'Framework',
+                    icon: 'fas fa-arrow-right',
+                    color: '#000000',
+                    description: 'API Routes trong Next.js cho phép bạn dễ dàng tạo các API endpoints như một phần của ứng dụng Next.js của bạn.',
+                    popularity: 90,
+                    learningCurve: 75,
+                    demand: 92,
+                    tags: ['React', 'API', 'Full-stack'],
+                    links: {
+                        website: 'https://nextjs.org/',
+                        docs: 'https://nextjs.org/docs/api-routes/introduction',
+                        github: 'https://github.com/vercel/next.js'
+                    },
+                    release: '2016',
+                    latestVersion: '13.4.0',
+                    githubStars: '106k'
+                },
+                {
+                    id: 'nuxtjs',
+                    name: 'Nuxt.js (Server Middleware)',
+                    category: 'Framework',
+                    icon: 'fas fa-project-diagram',
+                    color: '#00DC82',
+                    description: 'Server Middleware trong Nuxt.js cho phép bạn thêm các tuyến đường API tùy chỉnh, xử lý yêu cầu và hơn thế nữa.',
+                    popularity: 82,
+                    learningCurve: 75,
+                    demand: 80,
+                    tags: ['Vue', 'API', 'Server-side'],
+                    links: {
+                        website: 'https://nuxtjs.org/',
+                        docs: 'https://nuxtjs.org/docs/configuration-glossary/configuration-servermiddleware/',
+                        github: 'https://github.com/nuxt/nuxt.js'
+                    },
+                    release: '2016',
+                    latestVersion: '3.5.0',
+                    githubStars: '45k'
+                },
+                {
+                    id: 'fastapi',
+                    name: 'FastAPI',
+                    category: 'Framework',
+                    icon: 'fas fa-bolt',
+                    color: '#009688',
+                    description: 'Một framework web hiện đại, nhanh (hiệu suất cao) để xây dựng các API với Python 3.7+ dựa trên các gợi ý kiểu Python tiêu chuẩn.',
+                    popularity: 92,
+                    learningCurve: 78,
+                    demand: 90,
+                    tags: ['Python', 'Async', 'Type Hints'],
+                    links: {
+                        website: 'https://fastapi.tiangolo.com/',
+                        docs: 'https://fastapi.tiangolo.com/',
+                        github: 'https://github.com/tiangolo/fastapi'
+                    },
+                    release: '2018',
+                    latestVersion: '0.95.2',
+                    githubStars: '58.5k'
+                },
+                {
+                    id: 'django',
+                    name: 'Django',
+                    category: 'Framework',
+                    icon: 'fab fa-python',
+                    color: '#092E20',
+                    description: 'Một framework web Python cấp cao khuyến khích phát triển nhanh và thiết kế sạch sẽ, thực dụng.',
+                    popularity: 90,
+                    learningCurve: 80,
+                    demand: 88,
+                    tags: ['Python', 'Batteries Included', 'MVT'],
+                    links: {
+                        website: 'https://www.djangoproject.com/',
+                        docs: 'https://docs.djangoproject.com/',
+                        github: 'https://github.com/django/django'
+                    },
+                    release: '2005',
+                    latestVersion: '4.2.0',
+                    githubStars: '70.5k'
+                },
+                {
+                    id: 'flask',
+                    name: 'Flask',
+                    category: 'Framework',
+                    icon: 'fas fa-flask',
+                    color: '#000000',
+                    description: 'Một microframework cho Python dựa trên Werkzeug và Jinja2, nhẹ và dễ mở rộng.',
+                    popularity: 88,
+                    learningCurve: 70,
+                    demand: 85,
+                    tags: ['Python', 'Microframework', 'Extensible'],
+                    links: {
+                        website: 'https://flask.palletsprojects.com/',
+                        docs: 'https://flask.palletsprojects.com/',
+                        github: 'https://github.com/pallets/flask'
+                    },
+                    release: '2010',
+                    latestVersion: '2.3.2',
+                    githubStars: '62.5k'
+                },
+                {
+                    id: 'spring',
+                    name: 'Spring Boot',
+                    category: 'Framework',
+                    icon: 'fas fa-leaf',
+                    color: '#6DB33F',
+                    description: 'Spring Boot giúp bạn tạo các ứng dụng độc lập, cấp sản xuất dựa trên Spring mà bạn có thể "chạy ngay".',
+                    popularity: 85,
+                    learningCurve: 85,
+                    demand: 90,
+                    tags: ['Java', 'Enterprise', 'Microservices'],
+                    links: {
+                        website: 'https://spring.io/projects/spring-boot',
+                        docs: 'https://spring.io/projects/spring-boot#learn',
+                        github: 'https://github.com/spring-projects/spring-boot'
+                    },
+                    release: '2014',
+                    latestVersion: '3.1.0',
+                    githubStars: '67.8k'
+                },
+                {
+                    id: 'laravel',
+                    name: 'Laravel',
+                    category: 'Framework',
+                    icon: 'fas fa-laravel',
+                    color: '#FF2D20',
+                    description: 'Một framework ứng dụng web với cú pháp thanh lịch và biểu cảm. Chúng tôi tin rằng sự phát triển phải là một trải nghiệm sáng tạo và thú vị để thực sự thỏa mãn.',
+                    popularity: 88,
+                    learningCurve: 75,
+                    demand: 85,
+                    tags: ['PHP', 'MVC', 'Elegant'],
+                    links: {
+                        website: 'https://laravel.com/',
+                        docs: 'https://laravel.com/docs',
+                        github: 'https://github.com/laravel/laravel'
+                    },
+                    release: '2011',
+                    latestVersion: '10.10.0',
+                    githubStars: '73.2k'
+                },
+                {
+                    id: 'rubyonrails',
+                    name: 'Ruby on Rails',
+                    category: 'Framework',
+                    icon: 'fas fa-gem',
+                    color: '#CC0000',
+                    description: 'Rails là một framework phát triển ứng dụng web viết bằng ngôn ngữ lập trình Ruby. Nó được thiết kế để tạo các ứng dụng web dễ dàng hơn bằng cách đưa ra các giả định về những gì mọi nhà phát triển cần để bắt đầu.',
+                    popularity: 82,
+                    learningCurve: 78,
+                    demand: 80,
+                    tags: ['Ruby', 'Convention over Configuration', 'MVC'],
+                    links: {
+                        website: 'https://rubyonrails.org/',
+                        docs: 'https://guides.rubyonrails.org/',
+                        github: 'https://github.com/rails/rails'
+                    },
+                    release: '2004',
+                    latestVersion: '7.0.5',
+                    githubStars: '52.8k'
+                },
+                {
+                    id: 'aspnetcore',
+                    name: 'ASP.NET Core',
+                    category: 'Framework',
+                    icon: 'fab fa-microsoft',
+                    color: '#512BD4',
+                    description: 'ASP.NET Core là một framework web đa nền tảng, hiệu suất cao, mã nguồn mở để xây dựng các ứng dụng hiện đại, dựa trên đám mây, được kết nối Internet.',
+                    popularity: 85,
+                    learningCurve: 80,
+                    demand: 88,
+                    tags: ['C#', '.NET', 'Cross-platform'],
+                    links: {
+                        website: 'https://dotnet.microsoft.com/apps/aspnet',
+                        docs: 'https://docs.microsoft.com/en-us/aspnet/core/',
+                        github: 'https://github.com/dotnet/aspnetcore'
+                    },
+                    release: '2016',
+                    latestVersion: '7.0.0',
+                    githubStars: '31.5k'
+                }
+            ],
+
+            // Database Technologies
+            database: [
+                {
+                    id: 'mongodb',
+                    name: 'MongoDB',
+                    category: 'NoSQL',
+                    icon: 'fas fa-database',
+                    color: '#47A248',
+                    description: 'Cơ sở dữ liệu tài liệu nguồn mở, đa nền tảng, hướng tài liệu được thiết kế cho khả năng mở rộng và phát triển ứng dụng hiện đại.',
+                    popularity: 90,
+                    learningCurve: 70,
+                    demand: 92,
+                    tags: ['Document', 'Scalable', 'Flexible'],
+                    links: {
+                        website: 'https://www.mongodb.com/',
+                        docs: 'https://docs.mongodb.com/',
+                        github: 'https://github.com/mongodb/mongo'
+                    },
+                    release: '2009',
+                    latestVersion: '6.0',
+                    githubStars: '24.2k'
+                },
+                {
+                    id: 'mysql',
+                    name: 'MySQL',
+                    category: 'SQL',
+                    icon: 'fas fa-database',
+                    color: '#4479A1',
+                    description: 'Hệ quản trị cơ sở dữ liệu quan hệ nguồn mở phổ biến nhất thế giới, được sử dụng bởi nhiều ứng dụng web phổ biến nhất thế giới.',
+                    popularity: 95,
+                    learningCurve: 75,
+                    demand: 95,
+                    tags: ['Relational', 'ACID', 'High Performance'],
+                    links: {
+                        website: 'https://www.mysql.com/',
+                        docs: 'https://dev.mysql.com/doc/',
+                        github: 'https://github.com/mysql/mysql-server'
+                    },
+                    release: '1995',
+                    latestVersion: '8.0',
+                    githubStars: '8.2k'
+                },
+                {
+                    id: 'postgresql',
+                    name: 'PostgreSQL',
+                    category: 'SQL',
+                    icon: 'fas fa-database',
+                    color: '#336791',
+                    description: 'Hệ thống cơ sở dữ liệu quan hệ đối tượng tiên tiến, mã nguồn mở, tuân thủ đầy đủ ACID.',
+                    popularity: 92,
+                    learningCurve: 78,
+                    demand: 90,
+                    tags: ['Relational', 'Extensible', 'ACID'],
+                    links: {
+                        website: 'https://www.postgresql.org/',
+                        docs: 'https://www.postgresql.org/docs/',
+                        github: 'https://github.com/postgres/postgres'
+                    },
+                    release: '1996',
+                    latestVersion: '15.0',
+                    githubStars: '12.5k'
+                },
+                {
+                    id: 'redis',
+                    name: 'Redis',
+                    category: 'In-Memory',
+                    icon: 'fas fa-memory',
+                    color: '#DC382D',
+                    description: 'Kho lưu trữ cấu trúc dữ liệu trong bộ nhớ, được sử dụng làm cơ sở dữ liệu, bộ nhớ đệm và message broker.',
+                    popularity: 90,
+                    learningCurve: 70,
+                    demand: 92,
+                    tags: ['In-Memory', 'Cache', 'Data Structures'],
+                    links: {
+                        website: 'https://redis.io/',
+                        docs: 'https://redis.io/documentation',
+                        github: 'https://github.com/redis/redis'
+                    },
+                    release: '2009',
+                    latestVersion: '7.0',
+                    githubStars: '60.5k'
+                },
+                {
+                    id: 'sqlite',
+                    name: 'SQLite',
+                    category: 'Embedded SQL',
+                    icon: 'fas fa-database',
+                    color: '#003B57',
+                    description: 'Thư viện phần mềm cung cấp một hệ quản trị cơ sở dữ liệu quan hệ nhúng. Không giống như các hệ thống cơ sở dữ liệu client-server khác, SQLite không có tiến trình máy chủ riêng biệt.',
+                    popularity: 88,
+                    learningCurve: 65,
+                    demand: 85,
+                    tags: ['Embedded', 'Serverless', 'Zero-configuration'],
+                    links: {
+                        website: 'https://www.sqlite.org/',
+                        docs: 'https://www.sqlite.org/docs.html',
+                        github: 'https://www.sqlite.org/src/'
+                    },
+                    release: '2000',
+                    latestVersion: '3.41.2',
+                    githubStars: 'N/A'
+                },
+                {
+                    id: 'cassandra',
+                    name: 'Apache Cassandra',
+                    category: 'NoSQL',
+                    icon: 'fas fa-project-diagram',
+                    color: '#1287B1',
+                    description: 'Cơ sở dữ liệu NoSQL phân tán, phân tán rộng rãi, có khả năng mở rộng cao, có sẵn cao, được thiết kế để xử lý lượng dữ liệu lớn trên nhiều máy chủ hàng hàng, cung cấp tính sẵn sàng cao mà không có điểm lỗi nào.',
+                    popularity: 82,
+                    learningCurve: 85,
+                    demand: 80,
+                    tags: ['Distributed', 'Scalable', 'High Availability'],
+                    links: {
+                        website: 'https://cassandra.apache.org/',
+                        docs: 'https://cassandra.apache.org/doc/latest/',
+                        github: 'https://github.com/apache/cassandra'
+                    },
+                    release: '2008',
+                    latestVersion: '4.1',
+                    githubStars: '7.8k'
+                },
+                {
+                    id: 'elasticsearch',
+                    name: 'Elasticsearch',
+                    category: 'Search Engine',
+                    icon: 'fas fa-search',
+                    color: '#005571',
+                    description: 'Công cụ tìm kiếm và phân tích phân tán, mã nguồn mở cho tất cả các loại dữ liệu, bao gồm văn bản, số, không gian địa lý, dữ liệu có cấu trúc và không cấu trúc.',
+                    popularity: 88,
+                    learningCurve: 80,
+                    demand: 85,
+                    tags: ['Search', 'Analytics', 'Distributed'],
+                    links: {
+                        website: 'https://www.elastic.co/elasticsearch/',
+                        docs: 'https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html',
+                        github: 'https://github.com/elastic/elasticsearch'
+                    },
+                    release: '2010',
+                    latestVersion: '8.7.0',
+                    githubStars: '63.5k'
+                },
+                {
+                    id: 'neo4j',
+                    name: 'Neo4j',
+                    category: 'Graph Database',
+                    icon: 'fas fa-project-diagram',
+                    color: '#008CC1',
+                    description: 'Cơ sở dữ liệu đồ thị hàng đầu, được xây dựng từ mặt đất lên để lưu trữ và truy vấn dữ liệu được kết nối.',
+                    popularity: 85,
+                    learningCurve: 78,
+                    demand: 82,
+                    tags: ['Graph', 'ACID', 'Cypher'],
+                    links: {
+                        website: 'https://neo4j.com/',
+                        docs: 'https://neo4j.com/docs/',
+                        github: 'https://github.com/neo4j/neo4j'
+                    },
+                    release: '2007',
+                    latestVersion: '5.7.0',
+                    githubStars: '11.2k'
+                }
+            ],
+
+            // PHP & MySQL
+            php: [
+                {
+                    id: 'php',
+                    name: 'PHP',
+                    category: 'Programming Language',
+                    icon: 'fab fa-php',
+                    color: '#777BB4',
+                    description: 'Ngôn ngữ kịch bản phía máy chủ phổ biến, đặc biệt phù hợp cho phát triển web. PHP có thể được nhúng vào HTML và tương thích với nhiều máy chủ web.',
+                    popularity: 80,
+                    learningCurve: 65,
+                    demand: 85,
+                    tags: ['Server-side', 'Web Development', 'Open Source'],
+                    links: {
+                        website: 'https://www.php.net/',
+                        docs: 'https://www.php.net/manual/en/',
+                        github: 'https://github.com/php/php-src'
+                    },
+                    release: '1995',
+                    latestVersion: '8.2.0',
+                    githubStars: '35.5k'
+                },
+                {
+                    id: 'laravel',
+                    name: 'Laravel',
+                    category: 'PHP Framework',
+                    icon: 'fas fa-laravel',
+                    color: '#FF2D20',
+                    description: 'Một framework ứng dụng web với cú pháp thanh lịch và biểu cảm. Chúng tôi tin rằng sự phát triển phải là một trải nghiệm sáng tạo và thú vị để thực sự thỏa mãn.',
+                    popularity: 90,
+                    learningCurve: 75,
+                    demand: 88,
+                    tags: ['MVC', 'Elegant', 'Expressive'],
+                    links: {
+                        website: 'https://laravel.com/',
+                        docs: 'https://laravel.com/docs',
+                        github: 'https://github.com/laravel/laravel'
+                    },
+                    release: '2011',
+                    latestVersion: '10.10.0',
+                    githubStars: '73.2k'
+                },
+                {
+                    id: 'symfony',
+                    name: 'Symfony',
+                    category: 'PHP Framework',
+                    icon: 'fab fa-symfony',
+                    color: '#000000',
+                    description: 'Một bộ các thành phần PHP có thể tái sử dụng và một framework ứng dụng web, một tập hợp các thư viện PHP được sử dụng để phát triển các ứng dụng web.',
+                    popularity: 85,
+                    learningCurve: 80,
+                    demand: 80,
+                    tags: ['Components', 'Enterprise', 'Scalable'],
+                    links: {
+                        website: 'https://symfony.com/',
+                        docs: 'https://symfony.com/doc/current/index.html',
+                        github: 'https://github.com/symfony/symfony'
+                    },
+                    release: '2005',
+                    latestVersion: '6.2.0',
+                    githubStars: '28.3k'
+                },
+                {
+                    id: 'codeigniter',
+                    name: 'CodeIgniter',
+                    category: 'PHP Framework',
+                    icon: 'fas fa-fire',
+                    color: '#EF4223',
+                    description: 'Một framework PHP mạnh mẽ với kích thước rất nhỏ, được xây dựng cho các nhà phát triển cần một bộ công cụ đơn giản và thanh lịch để tạo các ứng dụng web đầy đủ tính năng.',
+                    popularity: 80,
+                    learningCurve: 65,
+                    demand: 75,
+                    tags: ['Lightweight', 'Fast', 'Simple'],
+                    links: {
+                        website: 'https://codeigniter.com/',
+                        docs: 'https://codeigniter.com/user_guide/index.html',
+                        github: 'https://github.com/codeigniter4/CodeIgniter4'
+                    },
+                    release: '2006',
+                    latestVersion: '4.3.0',
+                    githubStars: '18.5k'
+                },
+                {
+                    id: 'yii',
+                    name: 'Yii',
+                    category: 'PHP Framework',
+                    icon: 'fab fa-yoast',
+                    color: '#D4002A',
+                    description: 'Một framework PHP hiệu suất cao, dựa trên thành phần để phát triển nhanh chóng các ứng dụng web hiện đại.',
+                    popularity: 75,
+                    learningCurve: 78,
+                    demand: 70,
+                    tags: ['High Performance', 'Component-based', 'Security'],
+                    links: {
+                        website: 'https://www.yiiframework.com/',
+                        docs: 'https://www.yiiframework.com/doc/guide/2.0/en',
+                        github: 'https://github.com/yiisoft/yii2'
+                    },
+                    release: '2008',
+                    latestVersion: '2.0.45',
+                    githubStars: '14.1k'
+                },
+                {
+                    id: 'wordpress',
+                    name: 'WordPress',
+                    category: 'CMS',
+                    icon: 'fab fa-wordpress',
+                    color: '#21759B',
+                    description: 'Hệ thống quản lý nội dung (CMS) mã nguồn mở, dựa trên PHP và MySQL. Được sử dụng bởi hơn 40% các trang web trên Internet, từ blog cá nhân đến các trang tin tức lớn nhất thế giới.',
+                    popularity: 95,
+                    learningCurve: 60,
+                    demand: 90,
+                    tags: ['CMS', 'Blogging', 'Themes & Plugins'],
+                    links: {
+                        website: 'https://wordpress.org/',
+                        docs: 'https://wordpress.org/support/',
+                        github: 'https://github.com/WordPress/WordPress'
+                    },
+                    release: '2003',
+                    latestVersion: '6.2.0',
+                    githubStars: '18.5k'
+                },
+                {
+                    id: 'drupal',
+                    name: 'Drupal',
+                    category: 'CMS',
+                    icon: 'fab fa-drupal',
+                    color: '#0678BE',
+                    description: 'Một CMS nguồn mở miễn phí, mạnh mẽ với các tính năng tùy chỉnh mạnh mẽ, hiệu suất cao và an toàn.',
+                    popularity: 75,
+                    learningCurve: 85,
+                    demand: 80,
+                    tags: ['Enterprise', 'Flexible', 'Secure'],
+                    links: {
+                        website: 'https://www.drupal.org/',
+                        docs: 'https://www.drupal.org/docs',
+                        github: 'https://github.com/drupal/drupal'
+                    },
+                    release: '2001',
+                    latestVersion: '10.0.0',
+                    githubStars: '3.8k'
+                },
+                {
+                    id: 'joomla',
+                    name: 'Joomla',
+                    category: 'CMS',
+                    icon: 'fab fa-joomla',
+                    color: '#5091CD',
+                    description: 'Hệ thống quản lý nội dung (CMS) nguồn mở miễn phí để xuất bản nội dung web, được xây dựng trên một framework ứng dụng web mô hình-view-controller.',
+                    popularity: 70,
+                    learningCurve: 75,
+                    demand: 65,
+                    tags: ['CMS', 'User Management', 'Multilingual'],
+                    links: {
+                        website: 'https://www.joomla.org/',
+                        docs: 'https://docs.joomla.org/',
+                        github: 'https://github.com/joomla/joomla-cms'
+                    },
+                    release: '2005',
+                    latestVersion: '4.3.0',
+                    githubStars: '4.5k'
+                },
+                {
+                    id: 'phpmyadmin',
+                    name: 'phpMyAdmin',
+                    category: 'Database Tool',
+                    icon: 'fas fa-database',
+                    color: '#6C78AF',
+                    description: 'Một công cụ phần mềm miễn phí được viết bằng PHP, dùng để xử lý việc quản trị cơ sở dữ liệu MySQL thông qua giao diện web.',
+                    popularity: 85,
+                    learningCurve: 60,
+                    demand: 80,
+                    tags: ['MySQL', 'Web Interface', 'Database Management'],
+                    links: {
+                        website: 'https://www.phpmyadmin.net/',
+                        docs: 'https://docs.phpmyadmin.net/',
+                        github: 'https://github.com/phpmyadmin/phpmyadmin'
+                    },
+                    release: '1998',
+                    latestVersion: '5.2.1',
+                    githubStars: '6.5k'
+                },
+                {
+                    id: 'composer',
+                    name: 'Composer',
+                    category: 'Dependency Manager',
+                    icon: 'fas fa-boxes',
+                    color: '#885630',
+                    description: 'Một công cụ quản lý phụ thuộc cho PHP cung cấp định dạng tiêu chuẩn để quản lý các thư viện PHP và các phụ thuộc cần thiết.',
+                    popularity: 95,
+                    learningCurve: 70,
+                    demand: 90,
+                    tags: ['Package Manager', 'Dependencies', 'Autoloading'],
+                    links: {
+                        website: 'https://getcomposer.org/',
+                        docs: 'https://getcomposer.org/doc/',
+                        github: 'https://github.com/composer/composer'
+                    },
+                    release: '2012',
+                    latestVersion: '2.5.0',
+                    githubStars: '27.8k'
+                },
+                {
+                    id: 'phpunit',
+                    name: 'PHPUnit',
+                    category: 'Testing Framework',
+                    icon: 'fas fa-vial',
+                    color: '#4E5D9D',
+                    description: 'Một khung kiểm thử đơn vị lập trình cho ngôn ngữ lập trình PHP. PHPUnit là một thể hiện của kiến trúc xUnit để kiểm thử đơn vị.',
+                    popularity: 85,
+                    learningCurve: 75,
+                    demand: 80,
+                    tags: ['Testing', 'Unit Testing', 'TDD'],
+                    links: {
+                        website: 'https://phpunit.de/',
+                        docs: 'https://phpunit.readthedocs.io/',
+                        github: 'https://github.com/sebastianbergmann/phpunit'
+                    },
+                    release: '2004',
+                    latestVersion: '10.0.0',
+                    githubStars: '19.1k'
+                }
+            ]
+        };
+
+        // Function to render technologies
+        function renderTechnologies(category, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const techList = technologies[category] || [];
+            
+            container.innerHTML = techList.map(tech => `
+                <div class="tech-card" data-category="${tech.category.toLowerCase()}" data-name="${tech.name.toLowerCase()}">
+                    <div class="tech-header" style="background: ${tech.color}">
+                        <div class="tech-icon">
+                            <i class="${tech.icon}"></i>
+                        </div>
+                        <div class="tech-info">
+                            <h3 class="tech-name">${tech.name}</h3>
+                            <span class="tech-category">${tech.category}</span>
+                        </div>
+                    </div>
+                    <div class="tech-body">
+                        <p class="tech-description">${tech.description}</p>
+                        
+                        <div class="tech-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Độ phổ biến</span>
+                                    <span>${tech.popularity}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${tech.popularity}%; background: linear-gradient(90deg, ${tech.color}, ${adjustColor(tech.color, 20)})"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Nhu cầu thị trường</span>
+                                    <span>${tech.demand}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${tech.demand}%; background: linear-gradient(90deg, ${tech.color}, ${adjustColor(tech.color, 20)})"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Độ khó học</span>
+                                    <span>${tech.learningCurve}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${tech.learningCurve}%; background: linear-gradient(90deg, ${tech.color}, ${adjustColor(tech.color, 20)})"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tech-tags">
+                            ${tech.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="tech-footer">
+                        <div class="tech-links">
+                            ${tech.links.website ? `<a href="${tech.links.website}" target="_blank" title="Website"><i class="fas fa-globe"></i></a>` : ''}
+                            ${tech.links.docs ? `<a href="${tech.links.docs}" target="_blank" title="Tài liệu"><i class="fas fa-book"></i></a>` : ''}
+                            ${tech.links.github ? `<a href="${tech.links.github}" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>` : ''}
+                        </div>
+                        <div class="tech-meta">
+                            ${tech.latestVersion ? `<span class="tech-version" title="Phiên bản mới nhất">v${tech.latestVersion}</span>` : ''}
+                            ${tech.githubStars ? `<span class="tech-stars" title="GitHub Stars"><i class="far fa-star"></i> ${formatNumber(tech.githubStars)}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add animations
+            animateOnScroll();
+        }
+
+        // Helper function to adjust color brightness
+        function adjustColor(color, amount) {
+            return '#' + color.replace(/^#/, '').replace(/../g, color => 
+                ('0' + Math.min(255, Math.max(0, parseInt(color, 16) + amount)).toString(16)).substr(-2)
+            );
+        }
+
+        // Helper function to format numbers
+        function formatNumber(num) {
+            if (num === 'N/A') return num;
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // Function to handle tab switching
+        function setupTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.getAttribute('data-tab');
+                    
+                    // Update active tab button
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Show active tab content
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Render technologies for the active tab if not already rendered
+                    if (document.querySelector(`#${tabId} .tech-card`).length === 0) {
+                        renderTechnologies(tabId, `${tabId}Grid`);
+                    }
+                });
+            });
+        }
+
+        // Function to handle search
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const activeTab = document.querySelector('.tab-content.active');
+                if (!activeTab) return;
+
+                const cards = activeTab.querySelectorAll('.tech-card');
+                let hasResults = false;
+
+                cards.forEach(card => {
+                    const name = card.getAttribute('data-name');
+                    const category = card.getAttribute('data-category');
+                    const text = card.textContent.toLowerCase();
+
+                    if (name.includes(searchTerm) || 
+                        category.includes(searchTerm) || 
+                        text.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        hasResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show no results message if needed
+                const noResults = activeTab.querySelector('.no-results');
+                if (!hasResults) {
+                    if (!noResults) {
+                        const noResultsEl = document.createElement('div');
+                        noResultsEl.className = 'no-results';
+                        noResultsEl.textContent = 'Không tìm thấy kết quả phù hợp';
+                        activeTab.appendChild(noResultsEl);
+                    }
+                } else if (noResults) {
+                    noResults.remove();
+                }
+            });
+        }
+
+        // Function to animate elements on scroll
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.tech-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render initial tab content
+            renderTechnologies('frontend', 'frontendGrid');
+            
+            // Set up tabs
+            setupTabs();
+            
+            // Set up search
+            setupSearch();
+            
+            // Activate first tab
+            document.querySelector('.tab-btn').click();
+            
+            // Add animation to header
+            const header = document.querySelector('header');
+            if (header) {
+                setTimeout(() => {
+                    header.style.opacity = '1';
+                    header.style.transform = 'translateY(0)';
+                }, 100);
+            }
+        });
+
+        // Add some initial styles
+        document.querySelector('header').style.opacity = '0';
+        document.querySelector('header').style.transform = 'translateY(-20px)';
+        document.querySelector('header').style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    </script>
+</body>
+</html>

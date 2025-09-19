@@ -1,0 +1,74 @@
+Thông tin cá nhân
+Tên,Nguyễn Hữu Trí
+Chức danh,Full-Stack Developer
+Email,trinhdep13@gmail.com
+Điện thoại,+84 333 123 456
+Địa chỉ,Ấp Thới Tứ, xã Đông Thạnh, TP.HCM
+Ngày sinh,01/01/2000
+Website,portfolio.nguyenhuutri.com
+Mô tả bản thân,"Là một lập trình viên đam mê công nghệ với kinh nghiệm phát triển các ứng dụng web hiện đại. Tôi tập trung vào việc tạo ra các giải pháp phần mềm chất lượng cao, dễ bảo trì và mang lại trải nghiệm người dùng tuyệt vời."
+
+Kỹ năng
+Frontend,HTML5,95
+Frontend,CSS3,90
+Frontend,JavaScript,85
+Frontend,React.js,80
+Frontend,Vue.js,75
+Frontend,TypeScript,70
+Backend,Node.js,85
+Backend,Express.js,80
+Backend,Python,75
+Backend,Django,70
+Backend,PHP,65
+Backend,Java,60
+Công cụ khác,Git,90
+Công cụ khác,Docker,80
+Công cụ khác,AWS,70
+Công cụ khác,MongoDB,75
+Công cụ khác,MySQL,80
+Công cụ khác,RESTful APIs,85
+
+Kinh nghiệm làm việc
+Vị trí,Full-Stack Developer
+Công ty,Công ty Cổ phần Giải pháp Công nghệ FPT
+Thời gian,2023 - Hiện tại
+Mô tả,"Phát triển và duy trì các ứng dụng web sử dụng React và Node.js. Xây dựng API RESTful với Express.js và MongoDB. Tối ưu hiệu suất ứng dụng, giảm thời gian tải trang 40%. Làm việc theo mô hình Agile/Scrum."
+
+Vị trí,Frontend Developer
+Công ty,Công ty TNHH MTV Công nghệ ABC
+Thời gian,2021 - 2023
+Mô tả,"Phát triển giao diện người dùng với React và Redux. Xây dựng các component tái sử dụng. Viết unit test với Jest và React Testing Library."
+
+Học vấn
+Bằng cấp,Cao đẳng Kỹ thuật Phần mềm
+Trường,Cao đẳng Anh Quốc BTEC FPT
+Thời gian,2021 - 2024
+Mô tả,"Chuyên ngành: Phát triển Phần mềm. Điểm trung bình: 3.2/4.0. Đồ án tốt nghiệp: Xây dựng hệ thống quản lý nhà hàng sử dụng MERN Stack."
+
+Dự án
+Tên,Hệ Thống Quản Lý Bán Hàng
+Loại,web
+Mô tả,"Phần mềm quản lý bán hàng đa chi nhánh với đầy đủ tính năng quản lý kho, bán hàng và báo cáo."
+Công nghệ,"React, Node.js, MongoDB, Express"
+Link demo,#
+Link mã nguồn,#
+
+Tên,Ứng Dụng Quản Lý Tài Chính Cá Nhân
+Loại,app
+Mô tả,"Ứng dụng giúp người dùng theo dõi thu chi, lập ngân sách và phân tích tài chính cá nhân."
+Công nghệ,"Vue.js, Firebase, Chart.js"
+Link demo,#
+Link mã nguồn,#
+
+Tên,Trang Web Tin Tức Công Nghệ
+Loại,web
+Mô tả,"Trang web tổng hợp tin tức công nghệ với chức năng tìm kiếm, phân loại và bình luận bài viết."
+Công nghệ,"Next.js, Node.js, PostgreSQL"
+Link demo,#
+Link mã nguồn,#
+
+Liên hệ
+Mạng xã hội,GitHub,https://github.com/nguyenhuutri
+Mạng xã hội,LinkedIn,https://linkedin.com/in/nguyenhuutri
+Mạng xã hội,Facebook,https://facebook.com/nguyenhuutri
+Mạng xã hội,Twitter,https://twitter.com/nguyenhuutri

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Hữu Trí - Kỹ sư Phần mềm Đa nền tảng</title>
+    <meta name="description" content="CV Nguyễn Hữu Trí - Kỹ sư Phần mềm Đa nền tảng với kinh nghiệm về Frontend, Backend, Data Science và IoT">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="theme-toggle">
+        <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+        <label for="darkModeToggle" class="toggle-label">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+            <span class="toggle-ball"></span>
+        </label>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-img-container">
+                <img src="" alt="Nguyễn Hữu Trí" class="profile-img" id="profileImage">
+            </div>
+            
+            <h1 class="name">Nguyễn Hữu Trí</h1>
+            <p class="title">Kỹ sư Phần mềm Đa nền tảng</p>
+            
+            <div class="contact-info">
+                <h3>Thông tin liên hệ</h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>trinhdep13@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0348 178 294</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>TP. Hồ Chí Minh, Việt Nam</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <span>github.com/nguyenhuutri</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <span>linkedin.com/in/nguyenhuutri</span>
+                </div>
+            </div>
+            
+            <div class="skills">
+                <h3>Kỹ năng chuyên môn</h3>
+                
+                <div class="skill-tabs">
+                    <button class="skill-tab active" data-target="programming-languages">Ngôn ngữ</button>
+                    <button class="skill-tab" data-target="frameworks">Frameworks</button>
+                    <button class="skill-tab" data-target="tools">Công cụ</button>
+                </div>
+                
+                <div class="skill-category" id="programming-languages">
+                    <h4>Ngôn ngữ lập trình</h4>
+                    <div class="skill-tag" data-tooltip="JavaScript">JavaScript</div>
+                    <div class="skill-tag" data-tooltip="TypeScript">TypeScript</div>
+                    <div class="skill-tag" data-tooltip="Python">Python</div>
+                    <div class="skill-tag" data-tooltip="Java">Java</div>
+                    <div class="skill-tag" data-tooltip="C#">C#</div>
+                    <div class="skill-tag" data-tooltip="C++">C++</div>
+                    <div class="skill-tag" data-tooltip="Kotlin">Kotlin</div>
+                    <div class="skill-tag" data-tooltip="SQL">SQL</div>
+                    <div class="skill-tag" data-tooltip="PHP">PHP</div>
+                </div>
+                
+                <div class="skill-category" id="frameworks" style="display: none;">
+                    <h4>Frameworks & Platforms</h4>
+                    <div class="skill-tag" data-tooltip="Node.js">Node.js</div>
+                    <div class="skill-tag" data-tooltip="React">React</div>
+                    <div class="skill-tag" data-tooltip=".NET">.NET</div>
+                    <div class="skill-tag" data-tooltip="Django">Django</div>
+                    <div class="skill-tag" data-tooltip="TensorFlow">TensorFlow</div>
+                    <div class="skill-tag" data-tooltip="PyTorch">PyTorch</div>
+                    <div class="skill-tag" data-tooltip="Next.js">Next.js</div>
+                    <div class="skill-tag" data-tooltip="Spring Boot">Spring Boot</div>
+                </div>
+                
+                <div class="skill-category" id="tools" style="display: none;">
+                    <h4>Công cụ & Công nghệ</h4>
+                    <div class="skill-tag" data-tooltip="Docker">Docker</div>
+                    <div class="skill-tag" data-tooltip="Kubernetes">K8s</div>
+                    <div class="skill-tag" data-tooltip="AWS">AWS</div>
+                    <div class="skill-tag" data-tooltip="Azure">Azure</div>
+                    <div class="skill-tag" data-tooltip="Git">Git</div>
+                    <div class="skill-tag" data-tooltip="MySQL">MySQL</div>
+                    <div class="skill-tag" data-tooltip="MongoDB">MongoDB</div>
+                    <div class="skill-tag" data-tooltip="PostgreSQL">PostgreSQL</div>
+                </div>
+            </div>
+            
+            <div class="languages">
+                <h3>Ngôn ngữ</h3>
+                <div class="skill-meter">
+                    <div class="skill-info">
+                        <span class="skill-name">Tiếng Việt</span>
+                        <span class="skill-percent">Bản ngữ</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" data-percent="100"></div>
+                    </div>
+                </div>
+                <div class="skill-meter">
+                    <div class="skill-info">
+                        <span class="skill-name">Tiếng Anh</span>
+                        <span class="skill-percent">TOEIC 650+</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" data-percent="75"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="section">
+                <h2 class="section-title">Giới thiệu</h2>
+                <p class="about-text">
+                    Là một kỹ sư phần mềm đa nền tảng với niềm đam mê công nghệ và sáng tạo, tôi luôn tìm kiếm cơ hội để áp dụng kiến thức chuyên môn vào các dự án thực tế. Với nền tảng vững chắc về phát triển phần mềm, khoa học dữ liệu và IoT, tôi mong muốn đóng góp vào sự phát triển của các giải pháp công nghệ tiên tiến.
+                </p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn btn-primary">Liên hệ ngay</a>
+                    <button id="downloadPdf" class="btn no-print">Tải xuống PDF</button>
+                    <button id="printBtn" class="btn no-print">In CV</button>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Kinh nghiệm làm việc</h2>
+                <div class="timeline">
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-date">2023 - Hiện tại</div>
+                        <h3 class="timeline-title">Kỹ sư Phần mềm Full-stack</h3>
+                        <div class="timeline-subtitle">Công ty Cổ phần Giải pháp Công nghệ FPT</div>
+                        <ul class="timeline-description">
+                            <li>Phát triển và tối ưu hóa các ứng dụng web sử dụng React và Node.js</li>
+                            <li>Xây dựng và triển khai các dịch vụ microservice trên nền tảng đám mây</li>
+                            <li>Thiết kế và phát triển cơ sở dữ liệu quan hệ và phi quan hệ</li>
+                            <li>Làm việc với các công nghệ AI/ML để tích hợp vào sản phẩm</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-date">2021 - 2023</div>
+                        <h3 class="timeline-title">Thực tập sinh Phát triển Phần mềm</h3>
+                        <div class="timeline-subtitle">Công ty TNHH Giải pháp Công nghệ Số</div>
+                        <ul class="timeline-description">
+                            <li>Hỗ trợ phát triển ứng dụng web và di động</li>
+                            <li>Tham gia vào quá trình kiểm thử và sửa lỗi phần mềm</li>
+                            <li>Nghiên cứu và áp dụng các công nghệ mới vào dự án</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Học vấn</h2>
+                <div class="timeline">
+                    <div class="timeline-item animate-on-scroll">
+                        <div class="timeline-date">2020 - 2024</div>
+                        <h3 class="timeline-title">Cao đẳng Anh Quốc BTEC FPT</h3>
+                        <div class="timeline-subtitle">Chuyên ngành Kỹ thuật Phần mềm</div>
+                        <div class="timeline-description">
+                            <p>Điểm trung bình: 3.7/4.0</p>
+                            <p>Đồ án tốt nghiệp: Hệ thống điều khiển đèn giao thông thông minh sử dụng AI</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section">
+                <h2 class="section-title">Dự án tiêu biểu</h2>
+                <div class="projects-grid">
+                    <div class="project-card animate-on-scroll">
+                        <img src="https://via.placeholder.com/400x200/2c3e50/ffffff?text=Smart+Traffic+System" alt="Smart Traffic System" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title">Hệ thống Điều khiển Đèn giao thông Thông minh</h3>
+                            <p class="project-description">Phát triển hệ thống sử dụng AI để tối ưu hóa lưu lượng giao thông dựa trên dữ liệu thời gian thực từ camera giám sát.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">OpenCV</span>
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">IoT</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card animate-on-scroll">
+                        <img src="https://via.placeholder.com/400x200/3498db/ffffff?text=E-Commerce+Platform" alt="E-Commerce Platform" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title">Nền tảng Thương mại Điện tử</h3>
+                            <p class="project-description">Xây dựng nền tảng thương mại điện tử với hệ thống đề xuất sản phẩm sử dụng thuật toán machine learning.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">Recommendation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section" id="contact">
+                <h2 class="section-title">Liên hệ</h2>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" placeholder="Họ và tên" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" placeholder="Tiêu đề" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="5" placeholder="Nội dung" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2023 Nguyễn Hữu Trí. Đã đăng ký bản quyền.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

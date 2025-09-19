@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng tuyển - FPT Cloud</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">
+                    <img src="images/fpt-cloud-logo.png" alt="FPT Cloud Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="jobs.html">Vị trí tuyển dụng</a></li>
+                    <li><a href="apply.html" class="btn-apply active">Ứng tuyển ngay</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Ứng tuyển</h1>
+            <p>Điền thông tin để ứng tuyển vào vị trí phù hợp</p>
+        </div>
+    </section>
+
+    <section class="application-form">
+        <div class="container">
+            <form id="jobApplicationForm" class="form-container">
+                <div class="form-section">
+                    <h2>Thông tin cá nhân</h2>
+                    <div class="form-group">
+                        <label for="fullName">Họ và tên <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Vị trí ứng tuyển</h2>
+                    <div class="form-group">
+                        <label for="position">Vị trí ứng tuyển <span class="required">*</span></label>
+                        <select id="position" name="position" required>
+                            <option value="">-- Chọn vị trí --</option>
+                            <option value="frontend">Frontend Developer</option>
+                            <option value="backend">Backend Developer</option>
+                            <option value="fullstack">Fullstack Developer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Số năm kinh nghiệm <span class="required">*</span></label>
+                        <select id="experience" name="experience" required>
+                            <option value="">-- Chọn số năm kinh nghiệm --</option>
+                            <option value="fresher">Mới tốt nghiệp/Fresher</option>
+                            <option value="1-2">1-2 năm</option>
+                            <option value="3-5">3-5 năm</option>
+                            <option value="5+">Trên 5 năm</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Hồ sơ xin việc</h2>
+                    <div class="form-group">
+                        <label for="cv">Tải lên CV (PDF, DOC, DOCX) <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                            <label for="cv" class="file-upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Chọn tệp hoặc kéo thả vào đây</span>
+                                <span class="file-name">Chưa có tệp nào được chọn</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio">Portfolio/GitHub (nếu có)</label>
+                        <input type="url" id="portfolio" name="portfolio" placeholder="https://">
+                    </div>
+                    <div class="form-group">
+                        <label for="coverLetter">Thư giới thiệu (Cover Letter)</label>
+                        <textarea id="coverLetter" name="coverLetter" rows="5" placeholder="Giới thiệu ngắn gọn về bản thân và lý do ứng tuyển..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required>
+                        <label for="privacyPolicy">Tôi đồng ý với <a href="#" class="privacy-link">Chính sách bảo mật</a> của FPT Cloud <span class="required">*</span></label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Tôi muốn nhận thông tin cập nhật về việc làm từ FPT Cloud</label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn-secondary">Đặt lại</button>
+                    <button type="submit" class="btn-primary">Gửi đơn ứng tuyển</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Đơn ứng tuyển đã được gửi thành công!</h2>
+                <p>Cảm ơn bạn đã nộp đơn ứng tuyển vào FPT Cloud. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+                <a href="index.html" class="btn-primary">Trở về trang chủ</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FPT Cloud</h3>
+                    <p>Đơn vị thành viên của Tập đoàn FPT</p>
+                    <p>Địa chỉ: Tòa nhà FPT, Quận 9, TP. Hồ Chí Minh</p>
+                    <p>Email: tuyendung@fptcloud.com</p>
+                    <p>Điện thoại: (028) 7300 5588</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="jobs.html">Việc làm</a></li>
+                        <li><a href="apply.html">Nộp đơn</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Theo dõi chúng tôi</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FPT Cloud. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

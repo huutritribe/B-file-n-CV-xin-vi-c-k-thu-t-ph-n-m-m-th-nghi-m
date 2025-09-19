@@ -1,0 +1,391 @@
+<!-- Add this inside the <head> section after the existing styles -->
+    <style>
+        /* Enhanced Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+    
+        .search-bar {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: url('data:image/svg+xml;utf8,<svg fill="%236c757d" height="16" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>') no-repeat 15px center;
+            background-size: 18px;
+        }
+    
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.2);
+        }
+    
+        /* Enhanced Card Design */
+        .language-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+    
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+    
+        .language-card:hover::before {
+            transform: scaleX(1);
+        }
+    
+        .language-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+    
+        /* Skill Level Indicator */
+        .skill-level {
+            margin: 15px 0;
+        }
+    
+        .skill-level-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+    
+        .skill-level-bars {
+            display: flex;
+            gap: 3px;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+    
+        .skill-level-bar {
+            height: 100%;
+            background: #e0e0e0;
+            flex: 1;
+        }
+    
+        .skill-level-bar.filled {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+    
+        /* Project Links */
+        .project-links {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+    
+        .project-link {
+            display: inline-block;
+            margin-right: 10px;
+            margin-bottom: 8px;
+            padding: 4px 12px;
+            background-color: #f0f0f0;
+            color: var(--text-color);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+    
+        .project-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+    
+        /* No Results Message */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-light);
+            font-style: italic;
+        }
+    </style>
+    
+    <!-- Add this inside the languages container, before the languages grid -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Tìm kiếm ngôn ngữ hoặc công nghệ...">
+    </div>
+    
+    <!-- Update the languagesData array with these additional technologies -->
+    <script>
+        const additionalTechnologies = [
+            // Frontend
+            {
+                name: "Next.js",
+                category: "frontend",
+                icon: "fas fa-server",
+                color: "#000000",
+                popularity: 88,
+                learningCurve: 75,
+                demand: 90,
+                description: "Framework React cho phép render phía server và tạo ứng dụng web tĩnh.",
+                tags: ["SSR", "React", "Full Stack"],
+                skillLevel: 4,
+                projects: ["https://github.com/example/nextjs-project"]
+            },
+            {
+                name: "GraphQL",
+                category: "frontend",
+                icon: "fas fa-project-diagram",
+                color: "#E10098",
+                popularity: 85,
+                learningCurve: 70,
+                demand: 88,
+                description: "Ngôn ngữ truy vấn cho API và runtime để thực hiện các truy vấn với dữ liệu hiện có.",
+                tags: ["API", "Query Language", "Flexible"],
+                skillLevel: 4
+            },
+            
+            // Backend
+            {
+                name: "NestJS",
+                category: "backend",
+                icon: "fas fa-sitemap",
+                color: "#E0234E",
+                popularity: 80,
+                learningCurve: 75,
+                demand: 82,
+                description: "Framework Node.js tiến bộ để xây dựng các ứng dụng phía máy chủ hiệu quả, đáng tin cậy và có thể mở rộng.",
+                tags: ["Node.js", "TypeScript", "Architecture"],
+                skillLevel: 4
+            },
+            {
+                name: "Django",
+                category: "backend",
+                icon: "fas fa-leaf",
+                color: "#092E20",
+                popularity: 82,
+                learningCurve: 70,
+                demand: 85,
+                description: "Framework web Python cấp cao khuyến khích phát triển nhanh và thiết kế sạch sẽ, thực dụng.",
+                tags: ["Python", "Full Stack", "Batteries Included"],
+                skillLevel: 4
+            },
+            
+            // AI/ML
+            {
+                name: "TensorFlow",
+                category: "ai-ml",
+                icon: "fas fa-brain",
+                color: "#FF6F00",
+                popularity: 85,
+                learningCurve: 85,
+                demand: 88,
+                description: "Nền tảng mã nguồn mở toàn diện cho học máy với các công cụ, thư viện và tài nguyên phong phú.",
+                tags: ["Machine Learning", "Neural Networks", "AI"],
+                skillLevel: 3
+            },
+            {
+                name: "PyTorch",
+                category: "ai-ml",
+                icon: "fas fa-robot",
+                color: "#EE4C2C",
+                popularity: 83,
+                learningCurve: 80,
+                demand: 86,
+                description: "Thư viện học máy mã nguồn mở dựa trên thư viện Torch, được sử dụng cho các ứng dụng như thị giác máy tính và xử lý ngôn ngữ tự nhiên.",
+                tags: ["Deep Learning", "Research", "Python"],
+                skillLevel: 3
+            },
+            
+            // DevOps
+            {
+                name: "Terraform",
+                category: "devops",
+                icon: "fas fa-cloud",
+                color: "#7B42BC",
+                popularity: 82,
+                learningCurve: 75,
+                demand: 87,
+                description: "Công cụ cơ sở hạ tầng dưới dạng mã cho phép bạn xây dựng, thay đổi và phiên bản hóa cơ sở hạ tầng một cách an toàn và hiệu quả.",
+                tags: ["IaC", "Automation", "Multi-cloud"],
+                skillLevel: 4
+            },
+            {
+                name: "Ansible",
+                category: "devops",
+                icon: "fas fa-cogs",
+                color: "#EE0000",
+                popularity: 80,
+                learningCurve: 70,
+                demand: 85,
+                description: "Nền tảng tự động hóa đơn giản giúp tự động hóa cấu hình, quản lý cấu hình và triển khai ứng dụng.",
+                tags: ["Automation", "Configuration", "Orchestration"],
+                skillLevel: 4
+            }
+        ];
+    
+        // Add these to your existing languagesData array
+        const allTechnologies = [...languagesData, ...additionalTechnologies];
+    
+        // Add this function to handle search functionality
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+    
+            searchInput.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.language-card');
+                let visibleCount = 0;
+    
+                cards.forEach(card => {
+                    const name = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('.language-description').textContent.toLowerCase();
+                    const tags = Array.from(card.querySelectorAll('.language-tag')).map(tag => tag.textContent.toLowerCase());
+                    
+                    const matches = name.includes(searchTerm) || 
+                                  description.includes(searchTerm) || 
+                                  tags.some(tag => tag.includes(searchTerm));
+                    
+                    if (matches || searchTerm === '') {
+                        card.style.display = 'block';
+                        visibleCount++;
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+    
+                // Show/hide no results message
+                const noResults = document.querySelector('.no-results') || document.createElement('div');
+                if (visibleCount === 0 && searchTerm !== '') {
+                    if (!document.querySelector('.no-results')) {
+                        noResults.className = 'no-results';
+                        noResults.textContent = 'Không tìm thấy kết quả phù hợp';
+                        document.getElementById('languagesGrid').appendChild(noResults);
+                    }
+                } else {
+                    const existingNoResults = document.querySelector('.no-results');
+                    if (existingNoResults) {
+                        existingNoResults.remove();
+                    }
+                }
+            });
+        }
+    
+        // Update the renderLanguages function to include skill level and projects
+        function renderLanguages(languages) {
+            const container = document.getElementById('languagesGrid');
+            if (!container) return;
+    
+            container.innerHTML = languages.map(lang => `
+                <div class="language-card" data-category="${lang.category}">
+                    <div class="language-header" style="background: ${lang.color}">
+                        <div class="language-icon">
+                            <i class="${lang.icon}"></i>
+                        </div>
+                        <div class="language-info">
+                            <h3>${lang.name}</h3>
+                            <span class="language-category">${lang.category}</span>
+                        </div>
+                    </div>
+                    <div class="language-body">
+                        <p class="language-description">${lang.description}</p>
+                        
+                        ${lang.skillLevel ? `
+                        <div class="skill-level">
+                            <div class="skill-level-label">
+                                <span>Trình độ thành thạo</span>
+                                <span>${getSkillLevelText(lang.skillLevel)}</span>
+                            </div>
+                            <div class="skill-level-bars">
+                                ${Array(5).fill('').map((_, i) => 
+                                    `<div class="skill-level-bar ${i < lang.skillLevel ? 'filled' : ''}"></div>`
+                                ).join('')}
+                            </div>
+                        </div>` : ''}
+                        
+                        <div class="language-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Độ phổ biến</span>
+                                    <span>${lang.popularity}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${lang.popularity}%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Độ khó học</span>
+                                    <span>${lang.learningCurve}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${lang.learningCurve}%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Nhu cầu thị trường</span>
+                                    <span>${lang.demand}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${lang.demand}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${lang.projects && lang.projects.length > 0 ? `
+                        <div class="project-links">
+                            <strong>Dự án mẫu:</strong><br>
+                            ${lang.projects.map(project => `
+                                <a href="${project}" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i> Xem dự án
+                                </a>
+                            `).join('')}
+                        </div>` : ''}
+                        
+                        <div class="language-tags">
+                            ${lang.tags.map(tag => `<span class="language-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+    
+            // Initialize animations
+            animateOnScroll();
+        }
+    
+        // Helper function to get skill level text
+        function getSkillLevelText(level) {
+            const levels = {
+                1: 'Mới bắt đầu',
+                2: 'Căn bản',
+                3: 'Trung cấp',
+                4: 'Thành thạo',
+                5: 'Chuyên gia'
+            };
+            return levels[level] || '';
+        }
+    
+        // Update the initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLanguages(allTechnologies);
+            setupFilters();
+            setupSearch();
+        });
+    </script>

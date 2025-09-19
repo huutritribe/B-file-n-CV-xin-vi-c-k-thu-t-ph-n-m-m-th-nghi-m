@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ Ứng viên IT Đa năng | FPT Cloud</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00a3e0;
+            --secondary: #003366;
+            --accent: #ff6b00;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { line-height: 1.6; color: var(--dark); background: #f5f7fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 60px 0; }
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        h2 { font-size: 2rem; text-align: center; margin-bottom: 3rem; position: relative; }
+        h2::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: var(--primary); }
+        .btn { display: inline-block; padding: 12px 24px; border-radius: 4px; font-weight: 600; transition: all 0.3s ease; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #0088cc; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .skill-tag { background: var(--light); color: var(--dark); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.875rem; margin: 0.25rem; display: inline-block; }
+        .timeline { position: relative; max-width: 1000px; margin: 0 auto; }
+        .timeline::after { content: ''; position: absolute; width: 4px; background: var(--primary); top: 0; bottom: 0; left: 50%; margin-left: -2px; }
+        .timeline-item { padding: 10px 40px; position: relative; width: 50%; margin-bottom: 2rem; }
+        .project-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.3s ease; margin-bottom: 2rem; }
+        @media (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .left::after, .right::after { left: 18px; }
+            .right { left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: fixed; width: 100%; top: 0; z-index: 1000;">
+        <div class="container">
+            <nav style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                <a href="#" style="font-size: 1.5rem; font-weight: 700; color: var(--secondary);">Portfo<span style="color: var(--primary);">lio</span></a>
+                <div class="hamburger" style="display: none; flex-direction: column; gap: 5px; cursor: pointer;">
+                    <span style="display: block; width: 25px; height: 3px; background: var(--dark);"></span>
+                    <span style="display: block; width: 25px; height: 3px; background: var(--dark);"></span>
+                    <span style="display: block; width: 25px; height: 3px; background: var(--dark);"></span>
+                </div>
+                <ul class="nav-links" style="display: flex; gap: 2rem;">
+                    <li><a href="#hero" style="color: var(--dark); font-weight: 500;">Trang chủ</a></li>
+                    <li><a href="#about" style="color: var(--dark); font-weight: 500;">Giới thiệu</a></li>
+                    <li><a href="#skills" style="color: var(--dark); font-weight: 500;">Kỹ năng</a></li>
+                    <li><a href="#projects" style="color: var(--dark); font-weight: 500;">Dự án</a></li>
+                    <li><a href="#contact" class="btn btn-primary">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 180px 0 100px; text-align: center; margin-top: 80px;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1.5rem; color: white;">Xin chào, tôi là <span style="color: var(--accent);">Nguyễn Văn A</span></h1>
+            <p style="font-size: 1.25rem; margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">Lập trình viên Đa nền tảng | Chuyên gia Phát triển Ứng dụng & Hệ thống</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#contact" class="btn btn-primary">Liên hệ ngay</a>
+                <a href="#projects" class="btn" style="background: transparent; border: 2px solid white; color: white;">Xem dự án</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background: white;">
+        <div class="container">
+            <h2>Về Tôi</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                <div style="border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <img src="https://via.placeholder.com/500x600/f5f7fa/003366?text=Nguyen+Van+A" alt="Nguyễn Văn A" style="width: 100%; display: block;">
+                </div>
+                <div>
+                    <h3 style="font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--secondary);">Lập trình viên Đa nền tảng với 5+ năm kinh nghiệm</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--gray);">Tôi là một lập trình viên đa năng với niềm đam mê phát triển các giải pháp công nghệ sáng tạo. Với kiến thức sâu rộng về nhiều nền tảng và ngôn ngữ lập trình, tôi có khả năng tạo ra các ứng dụng web, di động và hệ thống nhúng chất lượng cao.</p>
+                    
+                    <div style="margin-top: 2rem;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4>Lĩnh vực chuyên môn:</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+                                <span class="skill-tag">Frontend Development</span>
+                                <span class="skill-tag">Backend Development</span>
+                                <span class="skill-tag">Mobile App Development</span>
+                                <span class="skill-tag">Nhúng & IoT</span>
+                                <span class="skill-tag">Trí tuệ nhân tạo</span>
+                                <span class="skill-tag">Bảo mật dữ liệu</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn btn-primary" style="margin-top: 1rem;">Tải CV của tôi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2>Kỹ Năng Chuyên Môn</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <!-- Frontend Skills -->
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-laptop-code" style="color: var(--primary); margin-right: 10px;"></i> Frontend</h3>
+                    <div style="margin-top: 1rem;">
+                        <span class="skill-tag">HTML5/CSS3</span>
+                        <span class="skill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Vue.js</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">Bootstrap</span>
+                    </div>
+                </div>
+                
+                <!-- Backend Skills -->
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-server" style="color: var(--primary); margin-right: 10px;"></i> Backend</h3>
+                    <div style="margin-top: 1rem;">
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PHP/Laravel</span>
+                        <span class="skill-tag">Java/Spring Boot</span>
+                        <span class="skill-tag">C#/.NET</span>
+                        <span class="skill-tag">RESTful APIs</span>
+                    </div>
+                </div>
+                
+                <!-- Mobile & IoT -->
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-mobile-alt" style="color: var(--primary); margin-right: 10px;"></i> Mobile & IoT</h3>
+                    <div style="margin-top: 1rem;">
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">Kotlin/Android</span>
+                        <span class="skill-tag">Swift/iOS</span>
+                        <span class="skill-tag">Embedded C/C++</span>
+                        <span class="skill-tag">Arduino/Raspberry Pi</span>
+                    </div>
+                </div>
+                
+                <!-- Database & Cloud -->
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-database" style="color: var(--primary); margin-right: 10px;"></i> Database & Cloud</h3>
+                    <div style="margin-top: 1rem;">
+                        <span class="skill-tag">MySQL/PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                    </div>
+                </div>
+                
+                <!-- AI & Security -->
+                <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                    <h3><i class="fas fa-brain" style="color: var(--primary); margin-right: 10px;"></i> AI & Bảo mật</h3>
+                    <div style="margin-top: 1rem;">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">TensorFlow/PyTorch</span>
+                        <span class="skill-tag">OpenCV</span>
+                        <span class="skill-tag">OWASP Top 10</span>
+                        <span class="skill-tag">Cryptography</span>
+                        <span class="skill-tag">Penetration Testing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background: white;">
+        <div class="container">
+            <h2>Dự Án Tiêu Biểu</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="https://via.placeholder.com/600x400/f5f7fa/003366?text=H%E1%BB%87+Th%E1%BB%91ng+Qu%E1%BA%A3n+L%C3%BD+Doanh+Nghi%E1%BB%87p" alt="Hệ thống Quản lý Doanh nghiệp" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Hệ thống Quản lý Doanh nghiệp</h3>
+                        <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9375rem;">Giải pháp quản lý toàn diện cho doanh nghiệp vừa và nhỏ, tích hợp quản lý nhân sự, tài chính, kho bãi và bán hàng.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: transparent; border: 1px solid var(--primary); color: var(--primary);">Xem chi tiết</a>
+                            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Xem demo</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="https://via.placeholder.com/600x400/f5f7fa/003366?text=App+%C4%90%E1%BA%B7t+L%E1%BB%8Bch+Kh%C3%A1m+B%E1%BB%87nh" alt="App Đặt lịch khám bệnh" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">App Đặt lịch khám bệnh</h3>
+                        <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9375rem;">Ứng dụng đặt lịch khám bệnh trực tuyến, giúp bệnh nhân dễ dàng đặt lịch với bác sĩ và quản lý hồ sơ sức khỏe cá nhân.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span class="skill-tag">Flutter</span>
+                            <span class="skill-tag">Firebase</span>
+                            <span class="skill-tag">Node.js</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: transparent; border: 1px solid var(--primary); color: var(--primary);">Xem chi tiết</a>
+                            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Tải ứng dụng</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div style="height: 200px; overflow: hidden;">
+                        <img src="https://via.placeholder.com/600x400/f5f7fa/003366?text=H%E1%BB%87+Th%E1%BB%91ng+Gi%C3%A1m+S%C3%A1t+Nh%C3%A0+Th%C3%B4ng+Minh" alt="Hệ thống giám sát nhà thông minh" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Hệ thống Giám sát Nhà thông minh</h3>
+                        <p style="color: var(--gray); margin-bottom: 1rem; font-size: 0.9375rem;">Giải pháp IoT giám sát và điều khiển ngôi nhà thông minh thông qua điện thoại di động, với khả năng điều khiển từ xa và tự động hóa.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span class="skill-tag">ESP32</span>
+                            <span class="skill-tag">React Native</span>
+                            <span class="skill-tag">MQTT</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: transparent; border: 1px solid var(--primary); color: var(--primary);">Xem chi tiết</a>
+                            <a href="#" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Xem demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h2>Liên Hệ</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--secondary);">Thông tin liên hệ</h3>
+                    
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; flex-shrink: 0;">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Email</h4>
+                            <a href="mailto:nguyenvana@example.com" style="color: var(--gray);">nguyenvana@example.com</a>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; flex-shrink: 0;">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Điện thoại</h4>
+                            <a href="tel:+84912345678" style="color: var(--gray);">+84 912 345 678</a>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div style="width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; flex-shrink: 0;">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Địa chỉ</h4>
+                            <p style="color: var(--gray); margin: 0;">123 Đường ABC, Quận 1, TP. Hồ Chí Minh</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Kết nối với tôi</h4>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="#" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="social-link" style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--secondary);">Gửi tin nhắn</h3>
+                    <form id="contactForm" style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--secondary);">Họ và tên <span style="color: #dc3545;">*</span></label>
+                            <input type="text" id="name" name="name" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--secondary);">Email <span style="color: #dc3545;">*</span></label>
+                            <input type="email" id="email" name="email" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="subject" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--secondary);">Tiêu đề</label>
+                            <input type="text" id="subject" name="subject" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                        </div>
+                        
+                        <div style="margin-bottom: 1.5rem;">
+                            <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 500; color: var(--secondary);">Nội dung <span style="color: #dc3545;">*</span></label>
+                            <textarea id="message" name="message" rows="5" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Gửi tin nhắn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--secondary); color: white; padding: 3rem 0 1.5rem;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <a href="#" style="font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 1rem; display: inline-block;">Portfo<span style="color: var(--primary);">lio</span></a>
+                <p style="color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 1.5rem;">Cảm ơn bạn đã ghé thăm portfolio của tôi. Hãy liên hệ nếu bạn có bất kỳ câu hỏi hoặc cơ hội hợp tác nào.</p>
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <a href="#" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.875rem;">
+                <p>&copy; 2024 Nguyễn Văn A. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (hamburger) {
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+        
+        // Close mobile menu when clicking on a nav link
+        const navItems = document.querySelectorAll('.nav-links a');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    hamburger.classList.remove('active');
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+        
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Cảm ơn bạn đã liên hệ! Tôi sẽ phản hồi sớm nhất có thể.');
+                this.reset();
+            });
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 100;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Responsive navigation
+        function handleResize() {
+            if (window.innerWidth > 768) {
+                navLinks.style.display = 'flex';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        }
+        
+        window.addEventListener('resize', handleResize);
+        window.addEventListener('load', handleResize);
+    </script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Của Tôi - Chuyên Gia Lập Trình</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 40px 0;
+            background-color: white;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            height: fit-content;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+        }
+
+        /* Main Content */
+        .content {
+            padding-right: 20px;
+        }
+
+        .about-me {
+            margin-bottom: 40px;
+        }
+
+        .about-me p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* Experience & Education */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #eee;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .timeline-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .timeline-company {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Languages Section */
+        .languages-section {
+            margin-top: 40px;
+        }
+
+        .languages-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .language-filter {
+            padding: 6px 15px;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+            color: var(--text-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .language-filter:hover,
+        .language-filter.active {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border-color: transparent;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .language-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .language-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .language-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .language-info h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .language-category {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 3px;
+            display: inline-block;
+            padding: 2px 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+
+        .language-body {
+            padding: 20px;
+        }
+
+        .language-stats {
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .stat-bar {
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .stat-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+
+        .language-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .language-tag {
+            background: #f0f0f0;
+            color: #555;
+            padding: 2px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                order: 2;
+            }
+
+            .content {
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .job-title {
+                font-size: 1rem;
+            }
+
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <img src="https://via.placeholder.com/150" alt="Profile Image" class="profile-img">
+            <h1>Họ Và Tên Của Bạn</h1>
+            <p class="job-title">Lập Trình Viên Full-Stack</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="section-title">Thông Tin Liên Hệ</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Thành phố, Quốc gia</p>
+                <p><i class="fas fa-phone"></i> +84 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> email@example.com</p>
+                <p><i class="fas fa-globe"></i> yourwebsite.com</p>
+            </div>
+
+            <!-- Skills -->
+            <div class="skills" style="margin-top: 30px;">
+                <h3 class="section-title">Kỹ Năng</h3>
+                <ul class="skills-list">
+                    <li class="skill-item">
+                        <div class="skill-name">Lập trình Web</div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">Phát triển Ứng dụng</div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">Cơ sở dữ liệu</div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">Thiết kế UI/UX</div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Languages -->
+            <div class="languages" style="margin-top: 30px;">
+                <h3 class="section-title">Ngôn Ngữ</h3>
+                <ul class="skills-list">
+                    <li class="skill-item">
+                        <div class="skill-name">Tiếng Việt</div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">Tiếng Anh</div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- About Me -->
+            <section class="about-me">
+                <h2 class="section-title">Giới Thiệu</h2>
+                <p>Xin chào! Tôi là một lập trình viên đam mê với hơn 5 năm kinh nghiệm trong việc phát triển các ứng dụng web và di động. Tôi có kiến thức sâu rộng về cả frontend và backend, với khả năng tạo ra các giải pháp phần mềm chất lượng cao, hiệu suất cao và thân thiện với người dùng.</p>
+                <p>Tôi luôn tìm kiếm cơ hội để học hỏi và phát triển các kỹ năng mới, đồng thời áp dụng chúng vào các dự án thực tế để tạo ra giá trị cho người dùng và doanh nghiệp.</p>
+            </section>
+
+            <!-- Experience -->
+            <section class="experience">
+                <h2 class="section-title">Kinh Nghiệm Làm Việc</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2020 - Hiện tại</div>
+                        <h3 class="timeline-title">Senior Full-Stack Developer</h3>
+                        <span class="timeline-company">Công Ty Công Nghệ ABC</span>
+                        <p>Phát triển và duy trì các ứng dụng web phức tạp bằng React và Node.js. Làm việc với nhóm để triển khai các tính năng mới và cải thiện hiệu suất ứng dụng.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2018 - 2020</div>
+                        <h3 class="timeline-title">Frontend Developer</h3>
+                        <span class="timeline-company">Công Ty Phần Mềm XYZ</span>
+                        <p>Xây dựng giao diện người dùng đáp ứng và tương tác bằng HTML, CSS và JavaScript. Hợp tác với các nhà thiết kế để chuyển đổi thiết kế sang code chất lượng cao.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="education" style="margin-top: 40px;">
+                <h2 class="section-title">Học Vấn</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-date">2014 - 2018</div>
+                        <h3 class="timeline-title">Cử nhân Khoa học Máy tính</h3>
+                        <span class="timeline-company">Đại học Quốc Gia Hà Nội</span>
+                        <p>Tốt nghiệp loại Giỏi với điểm trung bình 3.8/4.0. Chuyên ngành Công nghệ Phần mềm.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Programming Languages & Technologies -->
+            <section class="languages-section">
+                <h2 class="section-title">Ngôn Ngữ & Công Nghệ</h2>
+                <div class="languages-filters">
+                    <button class="language-filter active" data-filter="all">Tất cả</button>
+                    <button class="language-filter" data-filter="frontend">Frontend</button>
+                    <button class="language-filter" data-filter="backend">Backend</button>
+                    <button class="language-filter" data-filter="mobile">Mobile</button>
+                    <button class="language-filter" data-filter="database">Cơ sở dữ liệu</button>
+                </div>
+                <div class="languages-grid" id="languagesGrid">
+                    <!-- Languages will be loaded here by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Họ Và Tên Của Bạn. Tất cả các quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Programming Languages Data
+        const languagesData = [
+            // Frontend
+            {
+                name: "HTML5",
+                category: "frontend",
+                icon: "fab fa-html5",
+                color: "#E34F26",
+                popularity: 99,
+                learningCurve: 50,
+                demand: 98,
+                description: "Ngôn ngữ đánh dấu tiêu chuẩn cho các trang web hiện đại.",
+                tags: ["Web", "Markup", "Structure"]
+            },
+            {
+                name: "CSS3",
+                category: "frontend",
+                icon: "fab fa-css3-alt",
+                color: "#1572B6",
+                popularity: 98,
+                learningCurve: 65,
+                demand: 97,
+                description: "Ngôn ngữ tạo kiểu cho các tài liệu web.",
+                tags: ["Styling", "Design", "Responsive"]
+            },
+            {
+                name: "JavaScript",
+                category: "frontend",
+                icon: "fab fa-js",
+                color: "#F0DB4F",
+                popularity: 97,
+                learningCurve: 70,
+                demand: 98,
+                description: "Ngôn ngữ lập trình phổ biến nhất cho phát triển web, chạy trên cả client và server.",
+                tags: ["Web", "Frontend", "Dynamic"]
+            },
+            {
+                name: "React",
+                category: "frontend",
+                icon: "fab fa-react",
+                color: "#61DAFB",
+                popularity: 95,
+                learningCurve: 75,
+                demand: 96,
+                description: "Thư viện JavaScript phổ biến để xây dựng giao diện người dùng tương tác.",
+                tags: ["UI", "Components", "Virtual DOM"]
+            },
+            {
+                name: "Vue.js",
+                category: "frontend",
+                icon: "fab fa-vuejs",
+                color: "#42b883",
+                popularity: 85,
+                learningCurve: 70,
+                demand: 88,
+                description: "Framework JavaScript tiến bộ để xây dựng giao diện người dùng.",
+                tags: ["Progressive", "Approachable", "Versatile"]
+            },
+            {
+                name: "Angular",
+                category: "frontend",
+                icon: "fab fa-angular",
+                color: "#DD0031",
+                popularity: 80,
+                learningCurve: 80,
+                demand: 85,
+                description: "Nền tảng phát triển ứng dụng web di động và máy tính để bàn.",
+                tags: ["Framework", "TypeScript", "MVC"]
+            },
+            
+            // Backend
+            {
+                name: "Node.js",
+                category: "backend",
+                icon: "fab fa-node-js",
+                color: "#68A063",
+                popularity: 92,
+                learningCurve: 75,
+                demand: 94,
+                description: "Môi trường thực thi JavaScript phía server, xây dựng trên Chrome's V8.",
+                tags: ["JavaScript", "Runtime", "Server"]
+            },
+            {
+                name: "Python",
+                category: "backend",
+                icon: "fab fa-python",
+                color: "#3776AB",
+                popularity: 95,
+                learningCurve: 70,
+                demand: 96,
+                description: "Ngôn ngữ lập trình cấp cao, dễ đọc với cú pháp rõ ràng.",
+                tags: ["General", "AI/ML", "Web"]
+            },
+            {
+                name: "Java",
+                category: "backend",
+                icon: "fab fa-java",
+                color: "#007396",
+                popularity: 90,
+                learningCurve: 80,
+                demand: 93,
+                description: "Ngôn ngữ lập trình hướng đối tượng mạnh mẽ, đa nền tảng.",
+                tags: ["OOP", "Enterprise", "Android"]
+            },
+            {
+                name: "PHP",
+                category: "backend",
+                icon: "fab fa-php",
+                color: "#777BB4",
+                popularity: 80,
+                learningCurve: 65,
+                demand: 82,
+                description: "Ngôn ngữ kịch bản phía máy chủ phổ biến cho phát triển web.",
+                tags: ["Server", "WordPress", "Laravel"]
+            },
+            
+            // Mobile
+            {
+                name: "React Native",
+                category: "mobile",
+                icon: "fab fa-react",
+                color: "#61DAFB",
+                popularity: 88,
+                learningCurve: 75,
+                demand: 90,
+                description: "Framework để xây dựng ứng dụng di động đa nền tảng bằng React.",
+                tags: ["Cross-platform", "JavaScript", "iOS/Android"]
+            },
+            {
+                name: "Flutter",
+                category: "mobile",
+                icon: "fas fa-mobile-alt",
+                color: "#02569B",
+                popularity: 85,
+                learningCurve: 70,
+                demand: 88,
+                description: "Bộ công cụ UI của Google để xây dựng ứng dụng gốc được biên dịch từ một cơ sở mã duy nhất.",
+                tags: ["Dart", "Cross-platform", "UI"]
+            },
+            {
+                name: "Swift",
+                category: "mobile",
+                icon: "fab fa-swift",
+                color: "#F05138",
+                popularity: 85,
+                learningCurve: 75,
+                demand: 88,
+                description: "Ngôn ngữ lập trình mạnh mẽ và trực quan của Apple để phát triển iOS.",
+                tags: ["iOS", "Apple", "Performance"]
+            },
+            
+            // Database
+            {
+                name: "MongoDB",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#47A248",
+                popularity: 88,
+                learningCurve: 70,
+                demand: 90,
+                description: "Cơ sở dữ liệu NoSQL phổ biến sử dụng tài liệu dạng JSON.",
+                tags: ["NoSQL", "Document", "Scalable"]
+            },
+            {
+                name: "MySQL",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#4479A1",
+                popularity: 90,
+                learningCurve: 75,
+                demand: 92,
+                description: "Hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở phổ biến nhất thế giới.",
+                tags: ["RDBMS", "SQL", "Open Source"]
+            },
+            {
+                name: "PostgreSQL",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#336791",
+                popularity: 85,
+                learningCurve: 78,
+                demand: 88,
+                description: "Hệ quản trị cơ sở dữ liệu quan hệ tiên tiến, mã nguồn mở.",
+                tags: ["RDBMS", "Advanced", "Open Source"]
+            }
+        ];
+
+        // Function to render languages
+        function renderLanguages(languages) {
+            const container = document.getElementById('languagesGrid');
+            if (!container) return;
+
+            container.innerHTML = languages.map(lang => `
+                <div class="language-card" data-category="${lang.category}">
+                    <div class="language-header" style="background: ${lang.color}">
+                        <div class="language-icon">
+                            <i class="${lang.icon}"></i>
+                        </div>
+                        <div class="language-info">
+                            <h3>${lang.name}</h3>
+                            <span class="language-category">${lang.category}</span>
+                        </div>
+                    </div>
+                    <div class="language-body">
+                        <p style="font-size: 0.9rem; margin-bottom: 15px; color: #555;">${lang.description}</p>
+                        <div class="language-stats">
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Độ phổ biến</span>
+                                    <span>${lang.popularity}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${lang.popularity}%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">
+                                    <span>Nhu cầu thị trường</span>
+                                    <span>${lang.demand}%</span>
+                                </div>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: ${lang.demand}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="language-tags">
+                            ${lang.tags.map(tag => `<span class="language-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add filter functionality
+            const filterButtons = document.querySelectorAll('.language-filter');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.dataset.filter;
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Filter languages
+                    const cards = document.querySelectorAll('.language-card');
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.dataset.category === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderLanguages(languagesData);
+        });
+    </script>
+</body>
+</html>

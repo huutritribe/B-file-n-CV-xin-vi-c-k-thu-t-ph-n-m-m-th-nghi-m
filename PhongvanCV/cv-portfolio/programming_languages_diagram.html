@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50+ Programming Languages & Frameworks Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --black: #000000;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7ff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: var(--box-shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .language-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .language-logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            color: var(--primary-color);
+        }
+
+        .language-info h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .language-category {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 3px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .language-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+
+        .language-description {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: #e9ecef;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 5px 5px 5px 0;
+            color: var(--dark-color);
+        }
+
+        .popularity {
+            height: 5px;
+            background: #e9ecef;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .popularity-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0;
+            transition: width 1s ease-in-out;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .languages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Programming Languages & Frameworks</h1>
+            <p class="subtitle">A comprehensive overview of 50+ technologies across different domains</p>
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" data-filter="backend">Backend</button>
+            <button class="filter-btn" data-filter="mobile">Mobile</button>
+            <button class="filter-btn" data-filter="database">Database</button>
+            <button class="filter-btn" data-filter="devops">DevOps</button>
+        </div>
+
+        <div class="languages-grid" id="languagesContainer">
+            <!-- Languages will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Language data with categories, popularity, and descriptions
+        const languagesData = [
+            // Frontend
+            {
+                name: "JavaScript",
+                category: "frontend",
+                icon: "fab fa-js",
+                color: "#F0DB4F",
+                textColor: "#000",
+                popularity: 95,
+                learningCurve: 70,
+                demand: 98,
+                description: "The scripting language for Web pages, now widely used for both client and server-side development.",
+                tags: ["Web", "Frontend", "Full-stack", "Dynamic"]
+            },
+            {
+                name: "TypeScript",
+                category: "frontend",
+                icon: "fas fa-code",
+                color: "#3178C6",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 75,
+                demand: 90,
+                description: "A strongly typed programming language that builds on JavaScript, giving you better tooling at any scale.",
+                tags: ["Typed", "Scalable", "Frontend", "Backend"]
+            },
+            {
+                name: "React",
+                category: "frontend",
+                icon: "fab fa-react",
+                color: "#61DAFB",
+                textColor: "#000",
+                popularity: 90,
+                learningCurve: 75,
+                demand: 95,
+                description: "A JavaScript library for building user interfaces, maintained by Facebook and a community of developers.",
+                tags: ["UI", "Components", "Virtual DOM", "SPA"]
+            },
+            {
+                name: "Vue.js",
+                category: "frontend",
+                icon: "fab fa-vuejs",
+                color: "#42B883",
+                textColor: "#fff",
+                popularity: 80,
+                learningCurve: 70,
+                demand: 85,
+                description: "An approachable, performant and versatile framework for building web user interfaces.",
+                tags: ["Progressive", "Approachable", "Versatile", "Performant"]
+            },
+            {
+                name: "Angular",
+                category: "frontend",
+                icon: "fab fa-angular",
+                color: "#DD0031",
+                textColor: "#fff",
+                popularity: 75,
+                learningCurve: 85,
+                demand: 80,
+                description: "A platform for building mobile and desktop web applications, developed by Google.",
+                tags: ["Full-fledged", "TypeScript", "MVC", "Enterprise"]
+            },
+            {
+                name: "Svelte",
+                category: "frontend",
+                icon: "fas fa-bolt",
+                color: "#FF3E00",
+                textColor: "#fff",
+                popularity: 70,
+                learningCurve: 65,
+                demand: 75,
+                description: "A radical new approach to building user interfaces that compiles your code to tiny, framework-less vanilla JS.",
+                tags: ["Compiler", "No Virtual DOM", "Reactive", "Lightweight"]
+            },
+            {
+                name: "Next.js",
+                category: "frontend",
+                icon: "fas fa-arrow-right",
+                color: "#000000",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 75,
+                demand: 88,
+                description: "The React Framework for Production - makes server-side rendering and generating static websites easy.",
+                tags: ["SSR", "Static", "React", "Full-stack"]
+            },
+            {
+                name: "Nuxt.js",
+                category: "frontend",
+                icon: "fas fa-leaf",
+                color: "#00DC82",
+                textColor: "#000",
+                popularity: 75,
+                learningCurve: 72,
+                demand: 78,
+                description: "An intuitive Vue framework that makes web development simple and powerful with great developer experience.",
+                tags: ["Vue", "SSR", "Static", "Modular"]
+            },
+            {
+                name: "Sass",
+                category: "frontend",
+                icon: "fab fa-sass",
+                color: "#CC6699",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 60,
+                demand: 82,
+                description: "A preprocessor scripting language that is interpreted or compiled into CSS.",
+                tags: ["CSS", "Preprocessor", "Styling", "Variables"]
+            },
+            {
+                name: "Tailwind CSS",
+                category: "frontend",
+                icon: "fas fa-wind",
+                color: "#38B2AC",
+                textColor: "#fff",
+                popularity: 88,
+                learningCurve: 65,
+                demand: 85,
+                description: "A utility-first CSS framework for rapidly building custom designs.",
+                tags: ["Utility-first", "Customizable", "Responsive", "Modern"]
+            },
+
+            // Backend
+            {
+                name: "Node.js",
+                category: "backend",
+                icon: "fab fa-node-js",
+                color: "#68A063",
+                textColor: "#fff",
+                popularity: 90,
+                learningCurve: 70,
+                demand: 92,
+                description: "A JavaScript runtime built on Chrome's V8 JavaScript engine for building fast and scalable network applications.",
+                tags: ["JavaScript", "Runtime", "Event-driven", "Non-blocking"]
+            },
+            {
+                name: "Python",
+                category: "backend",
+                icon: "fab fa-python",
+                color: "#3776AB",
+                textColor: "#FFD43B",
+                popularity: 95,
+                learningCurve: 60,
+                demand: 96,
+                description: "An interpreted, high-level, general-purpose programming language known for its readability and versatility.",
+                tags: ["General-purpose", "Readable", "Versatile", "AI/ML"]
+            },
+            {
+                name: "Django",
+                category: "backend",
+                icon: "fas fa-bolt",
+                color: "#092E20",
+                textColor: "#fff",
+                popularity: 80,
+                learningCurve: 75,
+                demand: 85,
+                description: "A high-level Python Web framework that encourages rapid development and clean, pragmatic design.",
+                tags: ["Batteries-included", "Secure", "Scalable", "Python"]
+            },
+            {
+                name: "Flask",
+                category: "backend",
+                icon: "fas fa-flask",
+                color: "#000000",
+                textColor: "#fff",
+                popularity: 78,
+                learningCurve: 65,
+                demand: 82,
+                description: "A lightweight WSGI web application framework in Python, designed to make getting started quick and easy.",
+                tags: ["Micro", "Lightweight", "Extensible", "Python"]
+            },
+            {
+                name: "Ruby on Rails",
+                category: "backend",
+                icon: "fas fa-gem",
+                color: "#CC0000",
+                textColor: "#fff",
+                popularity: 70,
+                learningCurve: 75,
+                demand: 72,
+                description: "A server-side web application framework written in Ruby under the MIT License.",
+                tags: ["Convention over Configuration", "Full-stack", "Productivity", "Ruby"]
+            },
+            {
+                name: "Spring Boot",
+                category: "backend",
+                icon: "fas fa-leaf",
+                color: "#6DB33F",
+                textColor: "#fff",
+                popularity: 82,
+                learningCurve: 85,
+                demand: 88,
+                description: "Makes it easy to create stand-alone, production-grade Spring based Applications.",
+                tags: ["Java", "Enterprise", "Microservices", "Robust"]
+            },
+            {
+                name: "Express.js",
+                category: "backend",
+                icon: "fas fa-server",
+                color: "#000000",
+                textColor: "#fff",
+                popularity: 88,
+                learningCurve: 65,
+                demand: 90,
+                description: "Fast, unopinionated, minimalist web framework for Node.js.",
+                tags: ["Minimal", "Flexible", "Web Apps", "APIs"]
+            },
+            {
+                name: "Laravel",
+                category: "backend",
+                icon: "fas fa-laravel",
+                color: "#FF2D20",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 70,
+                demand: 82,
+                description: "A web application framework with expressive, elegant syntax in PHP.",
+                tags: ["Elegant", "MVC", "PHP", "Productive"]
+            },
+            {
+                name: "ASP.NET Core",
+                category: "backend",
+                icon: "fab fa-microsoft",
+                color: "#512BD4",
+                textColor: "#fff",
+                popularity: 78,
+                learningCurve: 80,
+                demand: 85,
+                description: "A cross-platform, high-performance framework for building modern, cloud-based, internet-connected applications.",
+                tags: ["C#", "Cross-platform", "High-performance", "Cloud"]
+            },
+            {
+                name: "Go",
+                category: "backend",
+                icon: "fas fa-code",
+                color: "#00ADD8",
+                textColor: "#fff",
+                popularity: 82,
+                learningCurve: 75,
+                demand: 88,
+                description: "An open source programming language that makes it easy to build simple, reliable, and efficient software.",
+                tags: ["Concurrent", "Fast", "Simple", "Efficient"]
+            },
+
+            // Mobile
+            {
+                name: "React Native",
+                category: "mobile",
+                icon: "fab fa-react",
+                color: "#61DAFB",
+                textColor: "#000",
+                popularity: 88,
+                learningCurve: 75,
+                demand: 90,
+                description: "A framework for building native apps using React.",
+                tags: ["Cross-platform", "JavaScript", "Native", "iOS & Android"]
+            },
+            {
+                name: "Flutter",
+                category: "mobile",
+                icon: "fas fa-mobile-alt",
+                color: "#02569B",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 70,
+                demand: 88,
+                description: "Google's UI toolkit for building natively compiled applications for mobile, web, and desktop from a single codebase.",
+                tags: ["Dart", "Cross-platform", "Fast Development", "Beautiful UIs"]
+            },
+            {
+                name: "Swift",
+                category: "mobile",
+                icon: "fab fa-swift",
+                color: "#F05138",
+                textColor: "#fff",
+                popularity: 82,
+                learningCurve: 75,
+                demand: 85,
+                description: "A powerful and intuitive programming language for iOS, iPadOS, macOS, tvOS, and watchOS.",
+                tags: ["iOS", "Apple", "Fast", "Safe"]
+            },
+            {
+                name: "Kotlin",
+                category: "mobile",
+                icon: "fas fa-mobile",
+                color: "#7F52FF",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 72,
+                demand: 88,
+                description: "A modern programming language that makes developers happier.",
+                tags: ["Android", "Concise", "Safe", "Interoperable"]
+            },
+            {
+                name: "Ionic",
+                category: "mobile",
+                icon: "fas fa-mobile-alt",
+                color: "#3880FF",
+                textColor: "#fff",
+                popularity: 75,
+                learningCurve: 68,
+                demand: 78,
+                description: "An open source UI toolkit for building performant, high-quality mobile and desktop apps using web technologies.",
+                tags: ["Cross-platform", "Web Technologies", "UI Components", "Angular"]
+            },
+
+            // Database
+            {
+                name: "MongoDB",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#47A248",
+                textColor: "#fff",
+                popularity: 88,
+                learningCurve: 65,
+                demand: 90,
+                description: "A document database with the scalability and flexibility that you want with the querying and indexing that you need.",
+                tags: ["NoSQL", "Document", "Scalable", "Flexible"]
+            },
+            {
+                name: "PostgreSQL",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#336791",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 75,
+                demand: 88,
+                description: "A powerful, open source object-relational database system with over 30 years of active development.",
+                tags: ["SQL", "Relational", "Extensible", "ACID"]
+            },
+            {
+                name: "MySQL",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#4479A1",
+                textColor: "#fff",
+                popularity: 90,
+                learningCurve: 70,
+                demand: 92,
+                description: "The world's most popular open source database.",
+                tags: ["Relational", "SQL", "Widely Used", "Scalable"]
+            },
+            {
+                name: "Redis",
+                category: "database",
+                icon: "fas fa-database",
+                color: "#DC382D",
+                textColor: "#fff",
+                popularity: 82,
+                learningCurve: 68,
+                demand: 85,
+                description: "An open source, in-memory data structure store, used as a database, cache, and message broker.",
+                tags: ["In-memory", "Key-value", "Cache", "Fast"]
+            },
+            {
+                name: "Elasticsearch",
+                category: "database",
+                icon: "fas fa-search",
+                color: "#005571",
+                textColor: "#fff",
+                popularity: 78,
+                learningCurve: 75,
+                demand: 82,
+                description: "A distributed, RESTful search and analytics engine capable of addressing a growing number of use cases.",
+                tags: ["Search", "Analytics", "Distributed", "Scalable"]
+            },
+
+            // DevOps
+            {
+                name: "Docker",
+                category: "devops",
+                icon: "fab fa-docker",
+                color: "#2496ED",
+                textColor: "#fff",
+                popularity: 90,
+                learningCurve: 75,
+                demand: 92,
+                description: "A set of platform as a service products that use OS-level virtualization to deliver software in packages called containers.",
+                tags: ["Containers", "DevOps", "CI/CD", "Portable"]
+            },
+            {
+                name: "Kubernetes",
+                category: "devops",
+                icon: "fas fa-cube",
+                color: "#326CE5",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 85,
+                demand: 90,
+                description: "An open-source container orchestration system for automating software deployment, scaling, and management.",
+                tags: ["Orchestration", "Containers", "Scalable", "Cloud"]
+            },
+            {
+                name: "AWS",
+                category: "devops",
+                icon: "fab fa-aws",
+                color: "#FF9900",
+                textColor: "#000",
+                popularity: 92,
+                learningCurve: 80,
+                demand: 95,
+                description: "Amazon Web Services offers reliable, scalable, and inexpensive cloud computing services.",
+                tags: ["Cloud", "IaaS", "PaaS", "Scalable"]
+            },
+            {
+                name: "Azure",
+                category: "devops",
+                icon: "fas fa-cloud",
+                color: "#0089D6",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 78,
+                demand: 88,
+                description: "Microsoft's cloud computing service for building, testing, deploying, and managing applications and services.",
+                tags: ["Cloud", "Microsoft", "Hybrid", "Enterprise"]
+            },
+            {
+                name: "Terraform",
+                category: "devops",
+                icon: "fas fa-server",
+                color: "#7B42BC",
+                textColor: "#fff",
+                popularity: 82,
+                learningCurve: 75,
+                demand: 85,
+                description: "An open-source infrastructure as code software tool that provides a consistent CLI workflow to manage hundreds of cloud services.",
+                tags: ["IaC", "Automation", "Multi-cloud", "Declarative"]
+            },
+
+            // Additional technologies to reach 50
+            {
+                name: "GraphQL",
+                category: "backend",
+                icon: "fas fa-project-diagram",
+                color: "#E10098",
+                textColor: "#fff",
+                popularity: 85,
+                learningCurve: 75,
+                demand: 88,
+                description: "A query language for APIs and a runtime for fulfilling those queries with your existing data.",
+                tags: ["API", "Query Language", "Efficient", "Flexible"]
+            },
+            {
+                name: "Rust",
+                category: "backend",
+                icon: "fas fa-cogs",
+                color: "#000000",
+                textColor: "#fff",
+                popularity: 80,
+                learningCurve: 85,
+                demand: 82,
+                description: "A language empowering everyone to build reliable and efficient software.",
+                tags: ["Performance", "Reliability", "Productivity", "Memory-safe"]
+            },
+            {
+                name: "Kotlin Multiplatform",
+                category: "mobile",
+                icon: "fas fa-mobile-alt",
+                color: "7F52FF",
+                textColor: "#fff",
+                popularity: 75,
+                learningCurve: 78,
+                demand: 80,
+                description: "A technology that enables reusing code across platforms while retaining native programming benefits.",
+                tags: ["Cross-platform", "Kotlin", "Native", "Code Sharing"]
+            },
+            {
+                name: "Svelte",
+                category: "frontend",
+                icon: "fas fa-bolt",
+                color: "#FF3E00",
+                textColor: "#fff",
+                popularity: 82,
+                learningCurve: 70,
+                demand: 85,
+                description: "A radical new approach to building user interfaces that compiles your code to tiny, framework-less vanilla JS.",
+                tags: ["Compiler", "No Virtual DOM", "Reactive", "Lightweight"]
+            },
+            {
+                name: "Deno",
+                category: "backend",
+                icon: "fas fa-dragon",
+                color: "#000000",
+                textColor: "#fff",
+                popularity: 72,
+                learningCurve: 75,
+                demand: 75,
+                description: "A secure runtime for JavaScript and TypeScript, created by the original developer of Node.js.",
+                tags: ["Secure", "TypeScript", "Modern", "Simple"]
+            }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render all languages initially
+            renderLanguages(languagesData);
+            
+            // Add filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const filter = button.getAttribute('data-filter');
+                    
+                    if (filter === 'all') {
+                        renderLanguages(languagesData);
+                    } else {
+                        const filteredLanguages = languagesData.filter(lang => lang.category === filter);
+                        renderLanguages(filteredLanguages);
+                    }
+                });
+            });
+            
+            // Initialize charts for the first time
+            initializeCharts();
+        });
+
+        // Render languages to the DOM
+        function renderLanguages(languages) {
+            const container = document.getElementById('languagesContainer');
+            container.innerHTML = '';
+            
+            languages.forEach(lang => {
+                const card = document.createElement('div');
+                card.className = `language-card ${lang.category}`;
+                
+                // Create tags HTML
+                const tagsHTML = lang.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+                
+                card.innerHTML = `
+                    <div class="card-header" style="background: ${lang.color};">
+                        <div class="language-logo" style="background: ${lang.textColor === '#fff' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.1)'};">
+                            <i class="${lang.icon}" style="color: ${lang.textColor};"></i>
+                        </div>
+                        <div class="language-info">
+                            <h3>${lang.name}</h3>
+                            <div class="language-category">${formatCategory(lang.category)}</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container">
+                            <canvas id="chart-${lang.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}"></canvas>
+                        </div>
+                        
+                        <div class="language-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${lang.popularity}%</div>
+                                <div class="stat-label">Popularity</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${lang.learningCurve}%</div>
+                                <div class="stat-label">Learning Curve</div>
+                            </div>
+                        </div>
+                        
+                        <div class="popularity">
+                            <div class="popularity-bar" style="width: ${lang.popularity}%; background: ${lang.color};"></div>
+                        </div>
+                        
+                        <div class="language-description">
+                            ${lang.description}
+                        </div>
+                        
+                        <div class="language-tags">
+                            ${tagsHTML}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+            
+            // Reinitialize charts after rendering
+            setTimeout(initializeCharts, 100);
+        }
+        
+        // Format category name for display
+        function formatCategory(category) {
+            return category.charAt(0).toUpperCase() + category.slice(1);
+        }
+        
+        // Initialize charts for all languages
+        function initializeCharts() {
+            languagesData.forEach(lang => {
+                const canvasId = `chart-${lang.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
+                const canvas = document.getElementById(canvasId);
+                
+                if (canvas) {
+                    // Destroy existing chart if it exists
+                    if (canvas.chart) {
+                        canvas.chart.destroy();
+                    }
+                    
+                    const ctx = canvas.getContext('2d');
+                    
+                    // Create radar chart
+                    canvas.chart = new Chart(ctx, {
+                        type: 'radar',
+                        data: {
+                            labels: ['Popularity', 'Learning Curve', 'Demand', 'Community', 'Job Market'],
+                            datasets: [{
+                                label: lang.name,
+                                data: [
+                                    lang.popularity, 
+                                    lang.learningCurve, 
+                                    lang.demand || 75, 
+                                    Math.round((lang.popularity * 0.7) + (lang.demand * 0.3) || 70),
+                                    lang.demand || 75
+                                ],
+                                backgroundColor: `${lang.color}33`,
+                                borderColor: lang.color,
+                                borderWidth: 2,
+                                pointBackgroundColor: lang.color,
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: lang.color
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                r: {
+                                    angleLines: {
+                                        display: true
+                                    },
+                                    suggestedMin: 0,
+                                    suggestedMax: 100,
+                                    ticks: {
+                                        display: false
+                                    }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            elements: {
+                                line: {
+                                    borderWidth: 2
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+            
+            // Animate popularity bars
+            document.querySelectorAll('.popularity-bar').forEach(bar => {
+                // Reset width to 0 for animation
+                const width = bar.style.width;
+                bar.style.width = '0';
+                
+                // Animate to full width
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+    </script>
+</body>
+</html>
